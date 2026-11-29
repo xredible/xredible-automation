@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "picture_checks_passed": true,
+  "final_audio_verification_complete": true,
+  "stage": "final-technical-pass",
+  "duration": 41.5,
+  "frames": 1245,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sync_source_equality": true,
+  "unsafe_broll_count": 0,
+  "inspected_mouth_free_detail_crops": true,
+  "full_hindi_font_cmap": true,
+  "black_intervals": [],
+  "negative_sync_regression": true,
+  "negative_card_overlap_regression": true,
+  "source_sha256": "d80fe06e2d1fa7c712fc5819054ffe4a09835ef08845f3c66d41cb28a42fb191",
+  "output_sha256": "8f64b64d345236745b023043d06a2f4ebb2648b09e61b1106aa3ad9776c2e93d",
+  "raw_views": 544602,
+  "displayed_rounded_views": 544000,
+  "no_people_or_cross_channel_claim": true,
+  "independent_listening_review": false,
+  "owner_playback_review_required": true,
+  "integrated_lufs": -14.19,
+  "true_peak_dbtp": -1.19,
+  "exported_audio_alignment": [
+    {
+      "output": 11.5,
+      "source": 52.86,
+      "lag_ms": 0.0,
+      "correlation": 0.9997079138395137
+    },
+    {
+      "output": 15.5,
+      "source": 56.86,
+      "lag_ms": 0.0,
+      "correlation": 0.9996121330503089
+    },
+    {
+      "output": 19.5,
+      "source": 87.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.9987958541144618
+    },
+    {
+      "output": 23.5,
+      "source": 91.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.9987625355282487
+    },
+    {
+      "output": 25.5,
+      "source": 93.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.9985044287706721
+    }
+  ],
+  "karaoke_sha256": "07e4ff23935834dd97629dc8062e17ae8af99ed95fd86f527458359e225336fe",
+  "revision": "fix1",
+  "silencedetect_threshold_db": -40,
+  "silencedetect_min_duration": 0.3,
+  "silence_intervals": [],
+  "allowed_breath": null,
+  "negative_silence_regression": true,
+  "opening_150ms_rms_dbfs": -13.994492255483042,
+  "last_300ms_rms_dbfs": -35.607724244332395,
+  "audible_from_start": true,
+  "cover_sha256_unchanged": {
+    "cover.jpg": "d1c0fc4e913ba231a5064f537a4ccdf2029b277d6017b2b8831b3e8d307e1d5a",
+    "cover-phone.jpg": "fe02783dadb9873e0718d90527a31e796901f05a6693164773b72c3bfaaaf924",
+    "cover-grid.jpg": "0c16f6e5df5e7d781f6aad922a0591e9ad977a0190044e22d1b077b7642020a0"
+  },
+  "counter_starts_at": 100000,
+  "counter_seconds": 1.5,
+  "original_sync_shots_unchanged": true,
+  "title_has_no_top_watermark": true,
+  "sting_has_single_official_logo": true,
+  "no_on_screen_cta": true,
+  "audio_source_windows": [
+    {
+      "out_in": 0,
+      "out_out": 1.0,
+      "src_in": 4.75,
+      "source": "karaoke",
+      "gain_db": 0
+    },
+    {
+      "out_in": 1.0,
+      "out_out": 10,
+      "src_in": 8.1,
+      "source": "karaoke",
+      "gain_db": 14
+    },
+    {
+      "out_in": 10,
+      "out_out": 18.666666666666668,
+      "src_in": 51.36,
+      "source": "official",
+      "gain_db": 0
+    },
+    {
+      "out_in": 18.666666666666668,
+      "out_out": 27.266666666666666,
+      "src_in": 87.12,
+      "source": "official",
+      "gain_db": 0
+    },
+    {
+      "out_in": 27.266666666666666,
+      "out_out": 32,
+      "src_in": 128.2,
+      "source": "official",
+      "gain_db": -3
+    },
+    {
+      "out_in": 32,
+      "out_out": 38.5,
+      "src_in": 87.12,
+      "source": "karaoke",
+      "gain_db": 0
+    },
+    {
+      "out_in": 38.5,
+      "out_out": 41.5,
+      "src_in": 353.0,
+      "source": "karaoke",
+      "gain_db": 5
+    }
+  ]
+}
