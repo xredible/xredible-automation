@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "picture_checks_passed": true,
+  "final_audio_verification_complete": true,
+  "stage": "final-technical-pass",
+  "duration": 45,
+  "frames": 1350,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sync_source_equality": true,
+  "unsafe_broll_count": 0,
+  "inspected_mouth_free_detail_crops": true,
+  "full_hindi_font_cmap": true,
+  "black_intervals": [
+    [
+      32.0,
+      32.166667,
+      0.166667
+    ]
+  ],
+  "negative_sync_regression": true,
+  "negative_card_overlap_regression": true,
+  "source_sha256": "d80fe06e2d1fa7c712fc5819054ffe4a09835ef08845f3c66d41cb28a42fb191",
+  "output_sha256": "502241eda2594f80568d3b97212aa41a0134dab0877e7b851cdf2aa294a7645a",
+  "raw_views": 544602,
+  "displayed_rounded_views": 544000,
+  "no_people_or_cross_channel_claim": true,
+  "independent_listening_review": false,
+  "owner_playback_review_required": true,
+  "integrated_lufs": -14.08,
+  "true_peak_dbtp": -1.82,
+  "exported_audio_alignment": [
+    {
+      "output": 11.5,
+      "source": 52.86,
+      "lag_ms": 0.0,
+      "correlation": 0.9997075061021836
+    },
+    {
+      "output": 15.5,
+      "source": 56.86,
+      "lag_ms": 0.0,
+      "correlation": 0.9994751545061626
+    },
+    {
+      "output": 19.5,
+      "source": 87.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.9991505983749702
+    },
+    {
+      "output": 23.5,
+      "source": 91.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.999221490993742
+    },
+    {
+      "output": 25.5,
+      "source": 93.95333333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.998653228846699
+    }
+  ],
+  "karaoke_sha256": "b57f84415ca41afc31fc7f70d2df63377076eae3d67417acc9222a2202e50aea"
+}
