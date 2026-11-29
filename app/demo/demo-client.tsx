@@ -29,7 +29,7 @@ const STEPS = [
 const INCLUDED = [
   { t: "LinkedIn Autopilot", d: "Posts, image posts and PDF carousels for your profile, in your voice." },
   { t: "Instagram + Facebook", d: "Designed posts and carousels with captions and hashtags, to your Page and Instagram." },
-  { t: "Blog Writer", d: "SEO articles published to your WordPress site, with FAQs and meta descriptions." },
+  { t: "Blog Writer", d: "SEO articles published to your WordPress or Shopify site, with FAQs and meta descriptions." },
   { t: "Email Marketing", d: "Newsletters, welcome sequences, signup forms and lists, sent from your own email." },
   { t: "A planned content mix", d: "Teach, story, proof, conversation and offer posts in the right ratio, using this week's news on your topics." },
   { t: "Ideas and festival calendar", d: "Diwali, Holi, Independence Day and more, ready as posts for every channel." },

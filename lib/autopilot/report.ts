@@ -442,7 +442,7 @@ async function articles(email: string, r: Range): Promise<SectionData> {
     items: inR.length
       ? { title: "Published in these dates", columns: [{ key: "words", label: "Words", bar: true }], rows: inR.map((i) => ({ id: String(i.id), url: i.ref || String(ch?.meta.site || ""), thumb: null, title: i.title, time: i.postedAt, words: words(i) })), sortBy: "time" }
       : null,
-    notes: [ch?.connected ? "Visits to these articles show in your website's own analytics (for example Google Analytics or Jetpack)." : "Connect your WordPress site in Automations → Blog Writer."],
+    notes: [ch?.connected ? "Visits to these articles show in your website's own analytics (for example Google Analytics, Jetpack or Shopify Analytics)." : "Connect your WordPress or Shopify site in Automations → Blog Writer."],
   })
 }
 

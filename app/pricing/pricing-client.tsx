@@ -9,14 +9,14 @@ import { Section, SectionTitle, SiteFooter, SiteHeader, WhatsAppButton } from "@
 import { ui, WHATSAPP } from "@/components/site/ui"
 import { canHaveExtra, EXTRA_LABEL, PRODUCT_KEYS, PRODUCTS, YEARLY_MONTHS, rupees, type Cycle, type ProductKey } from "@/lib/autopilot/products"
 
-const SHORT: Record<ProductKey, string> = { linkedin: "LinkedIn", meta: "Instagram + Facebook", blog: "Blog (WordPress)", newsletter: "Email Marketing" }
+const SHORT: Record<ProductKey, string> = { linkedin: "LinkedIn", meta: "Instagram + Facebook", blog: "Blog (WordPress / Shopify)", newsletter: "Email Marketing" }
 
 const COMMON = ["Written in your voice: English, Hinglish or Hindi", "You approve every post, from email or your phone", "Your Brand kit: logo, colours, fonts, six designs", "A planned mix: teach, story, proof, conversation, offer", "This week's news on your topics, used when it fits", "Ideas and Indian festival calendar"]
 
 const EXTRA: Record<ProductKey, string[]> = {
   linkedin: ["Text, image and PDF carousel posts", "Posts to your LinkedIn profile on schedule", "Learns from your edits"],
   meta: ["Designed single images and carousels", "Captions with hashtags", "Posts to Instagram and your Facebook Page", "Or use your own photos"],
-  blog: ["SEO articles of 800 to 1,800 words, with FAQs", "Meta descriptions and clean headings", "Publishes to your WordPress site", "Publish or save as draft"],
+  blog: ["SEO articles of 800 to 1,800 words, with FAQs", "Meta descriptions and clean headings", "Publishes to your WordPress or Shopify site", "Publish or save as draft"],
   newsletter: ["Newsletters and AI-written campaigns", "Welcome, nurture and sales sequences", "Hosted signup page and website form", "Lists, tags, segments and CSV import", "Sent from your own email"],
 }
 
@@ -33,7 +33,7 @@ const FAQS = [
   { q: "How do I pay?", a: "By UPI or card. Card payments renew automatically through Razorpay. UPI payments are checked and activated by us, usually within a few hours." },
   { q: "What does yearly billing give me?", a: `You pay for ${YEARLY_MONTHS} months and get 12, with the whole year's posts available from day one.` },
   { q: "Can I cancel or change plans?", a: "Any time, from Billing in your dashboard. Your plan keeps working until the end of the period you've paid for. See our Cancellation & Refund Policy for details." },
-  { q: "Which languages and platforms?", a: "English, Hinglish and Hindi. LinkedIn profiles, Instagram business accounts, Facebook Pages, WordPress sites, and any email account that can send by SMTP (Gmail, Zoho, your hosting email)." },
+  { q: "Which languages and platforms?", a: "English, Hinglish and Hindi. LinkedIn profiles, Instagram business accounts, Facebook Pages, WordPress and Shopify sites, and any email account that can send by SMTP (Gmail, Zoho, your hosting email)." },
 ]
 
 const PACKAGES = [
@@ -187,7 +187,7 @@ export function PricingClient() {
           </table>
         </div>
         <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-slate-400">
-          More than one LinkedIn profile, Facebook Page or WordPress site? Add extra profiles to a plan: each one is half the plan price and comes with the plan&rsquo;s full post count.
+          More than one LinkedIn profile, Facebook Page or website? Add extra profiles to a plan: each one is half the plan price and comes with the plan&rsquo;s full post count.
         </p>
       </Section>
 

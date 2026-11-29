@@ -245,7 +245,7 @@ export function GettingStarted({ tools, go }: { tools: ToolSummary[]; go: (v: Vi
   const steps: { done: boolean; label: string; action: () => void }[] = [
     { done: !!s?.verified, label: "Confirm your email", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { done: tools.some((t) => t.ready), label: "Pick an automation and fill in your details", action: () => go(TOOL_VIEW[first.product]) },
-    { done: tools.some((t) => t.connected), label: "Connect your account (LinkedIn, Facebook, WordPress or email)", action: () => go(TOOL_VIEW[first.product]) },
+    { done: tools.some((t) => t.connected), label: "Connect your account (LinkedIn, Facebook, WordPress, Shopify or email)", action: () => go(TOOL_VIEW[first.product]) },
     { done: tools.some((t) => t.scheduled > 0 || t.left < t.limit), label: "Approve your first post", action: () => go("schedule") },
     { done: tools.some((t) => !["Free trial", "Not started"].includes(t.plan)), label: "Choose a plan when you're happy", action: () => go("billing") },
   ]

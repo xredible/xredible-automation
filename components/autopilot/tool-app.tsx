@@ -13,10 +13,11 @@ import { AudiencePicker, CampaignCard, DesignPanel, EmailTabs, FormPanel, Sequen
 import { DesignFields, DesignPreview, FormatPicker, GoalFields, PhotoPicker, TemplatePicker } from "./design-editor"
 import { GOAL_LABEL, GOALS, META_FORMATS, META_MIXES, type Design, type Format } from "@/lib/autopilot/formats"
 import { ExtraProfiles, PostTo, ProfilesCtx, type Extras } from "./extra-profiles"
+import { ShopifySteps } from "./shopify-steps"
 
 type Tool = Exclude<ProductKey, "linkedin">
 type Settings = Record<string, string | number>
-type Channel = { settings: Settings; connName: string; connected: boolean; meta: { choose?: { id: string; name: string; igUser: string }[]; igId?: string; site?: string; from?: string; host?: string } }
+type Channel = { settings: Settings; connName: string; connected: boolean; meta: { choose?: { id: string; name: string; igUser: string }[]; igId?: string; site?: string; from?: string; host?: string; platform?: string; blogTitle?: string } }
 type Item = {
   id: number
   status: "draft" | "approved" | "posted" | "failed" | "blocked"
@@ -50,13 +51,13 @@ const COPY: Record<Tool, { flow: string; about: string; aboutHint: string; topic
     account: "Facebook + Instagram",
   },
   blog: {
-    flow: "SEO articles on your topics → you approve → they publish to your WordPress site on schedule.",
+    flow: "SEO articles on your topics → you approve → they publish to your WordPress or Shopify site on schedule.",
     about: "About your business and website",
     aboutHint: "e.g. We sell handmade wooden toys for toddlers across India. Our readers are parents of 1–5 year olds.",
     topics: "Topics or keywords to rank for",
     topicsHint: "e.g. montessori toys for 2 year olds, screen-free activities, safe wooden toys, gift ideas for toddlers",
     item: "article",
-    account: "WordPress",
+    account: "WordPress / Shopify",
   },
   newsletter: {
     flow: "A newsletter written for your subscribers → you approve → it's sent from your own email.",
@@ -331,10 +332,10 @@ function SettingsCard({ product, settings, busy, act }: { product: Tool; setting
               </select>
             </label>
             <label className="block">
-              <span className={small}>On WordPress</span>
+              <span className={small}>On your website</span>
               <select value={f.publishMode} onChange={set("publishMode")} className={field}>
                 <option value="publish">Publish it</option>
-                <option value="draft">Save as a WordPress draft</option>
+                <option value="draft">Save as a draft (hidden on Shopify)</option>
               </select>
             </label>
           </div>
@@ -383,13 +384,14 @@ const SMTP_PRESETS: { name: string; host: string; port: number; hint: string }[]
 
 function ConnectCard({ product, s, busy, act }: { product: Tool; s: State; busy: boolean; act: Act }) {
   const ch = s.channel
-  const title = product === "meta" ? "Connect Facebook + Instagram" : product === "blog" ? "Connect your WordPress site" : "Connect your email"
+  const title = product === "meta" ? "Connect Facebook + Instagram" : product === "blog" ? "Connect your website" : "Connect your email"
   if (ch?.connected)
     return (
       <div className={card}>
         <Step n={2}>{title}</Step>
         <p className="mt-2 text-sm">
-          Connected: <b>{ch.connName}</b>. Nothing goes out until you approve it.
+          Connected: <b>{ch.connName}</b>
+          {product === "blog" ? <> ({ch.meta.platform === "shopify" ? `Shopify${ch.meta.blogTitle ? `, blog “${ch.meta.blogTitle}”` : ""}` : "WordPress"})</> : null}. Nothing goes out until you approve it.
         </p>
         {product === "meta" && !ch.meta.igId ? (
           <div className="mt-3">
@@ -420,7 +422,7 @@ function ConnectCard({ product, s, busy, act }: { product: Tool; s: State; busy:
       ) : product === "meta" ? (
         <MetaConnect ch={ch} busy={busy} act={act} />
       ) : product === "blog" ? (
-        <WordPressConnect busy={busy} act={act} />
+        <WebsiteConnect busy={busy} act={act} />
       ) : (
         <SmtpConnect busy={busy} act={act} />
       )}
@@ -460,6 +462,60 @@ function MetaConnect({ ch, busy, act }: { ch: Channel | null; busy: boolean; act
         {choose.length ? "Connect again" : "Connect with Facebook"}
       </a>
     </>
+  )
+}
+
+function WebsiteConnect({ busy, act }: { busy: boolean; act: Act }) {
+  const [platform, setPlatform] = useState<"wordpress" | "shopify">("wordpress")
+  return (
+    <>
+      <div className="mt-3 inline-flex rounded-lg border border-[var(--line)] p-0.5" role="tablist" aria-label="Your website runs on">
+        {(["wordpress", "shopify"] as const).map((p) => (
+          <button key={p} type="button" role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`rounded-md px-3 py-1.5 text-sm font-semibold ${platform === p ? "bg-[var(--nav)] text-white" : "text-[var(--muted)]"}`}>
+            {p === "wordpress" ? "WordPress" : "Shopify"}
+          </button>
+        ))}
+      </div>
+      {platform === "wordpress" ? <WordPressConnect busy={busy} act={act} /> : <ShopifyConnect busy={busy} act={act} />}
+    </>
+  )
+}
+
+function ShopifyConnect({ busy, act }: { busy: boolean; act: Act }) {
+  const [f, setF] = useState({ shop: "", clientId: "", clientSecret: "", blog: "" })
+  const legacy = /^shpat_/i.test(f.clientSecret.trim())
+  return (
+    <form
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (await act({ op: "connect", platform: "shopify", ...f })) setF({ shop: "", clientId: "", clientSecret: "", blog: "" })
+      }}
+    >
+      <p className="mt-3 text-sm text-[var(--muted)]">Articles go to your store&rsquo;s blog (Online Store → Blog posts). It takes about 3 minutes, once:</p>
+      <ShopifySteps />
+      <label className="mt-3 block">
+        <span className={small}>Store address</span>
+        <input required value={f.shop} onChange={(e) => setF({ ...f, shop: e.target.value })} className={field} placeholder="mystore.myshopify.com" inputMode="url" autoComplete="off" />
+      </label>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <label className="block">
+          <span className={small}>Client ID</span>
+          <input required={!legacy} value={f.clientId} onChange={(e) => setF({ ...f, clientId: e.target.value })} className={field + " font-mono"} autoComplete="off" />
+        </label>
+        <label className="block">
+          <span className={small}>Client secret</span>
+          <input required value={f.clientSecret} onChange={(e) => setF({ ...f, clientSecret: e.target.value })} className={field + " font-mono"} type="password" autoComplete="new-password" />
+        </label>
+      </div>
+      <label className="mt-3 block">
+        <span className={small}>Blog to post in (optional)</span>
+        <input value={f.blog} onChange={(e) => setF({ ...f, blog: e.target.value })} className={field} placeholder="e.g. News. Empty = your first blog" autoComplete="off" />
+      </label>
+      <p className="mt-2 text-[12.5px] text-[var(--faint)]">Already have an older custom app with an Admin API access token (shpat_…)? Paste that token as the Client secret and leave Client ID empty. We keep these sealed and only use them to post articles.</p>
+      <button type="submit" className={primary + " mt-4"} disabled={busy}>
+        {busy ? "Checking…" : "Connect Shopify"}
+      </button>
+    </form>
   )
 }
 
