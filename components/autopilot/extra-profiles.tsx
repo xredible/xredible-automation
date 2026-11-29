@@ -1,6 +1,6 @@
 "use client"
 
-// Extra profiles (paid add-on): more LinkedIn profiles, Facebook Pages (+ Instagram) or WordPress
+// Extra profiles (paid add-on): more LinkedIn profiles, Facebook Pages (+ Instagram) or WordPress / Shopify
 // sites in the same brand, and the "Post to" choice on each post. Used by the LinkedIn page and
 // the Instagram + Facebook / Blog Writer pages.
 
@@ -8,6 +8,7 @@ import { createContext, useContext, useState } from "react"
 import { Plus, Trash2 } from "lucide-react"
 import { EXTRA_LABEL, limitOf, planOf, priceOf, rupees, type ProductKey, type Subscription } from "@/lib/autopilot/products"
 import { card, field, ghost, primary, small } from "./ui"
+import { ShopifySteps } from "./shopify-steps"
 
 export type Extras = {
   allowed: number
@@ -25,6 +26,7 @@ const CONNECT: Partial<Record<ProductKey, string>> = { linkedin: "/dashboard/lin
 
 export function ExtraProfiles({ product, extras, sub, mainName, mainConnected, busy, act }: { product: ProductKey; extras: Extras | null; sub: Subscription; mainName: string; mainConnected: boolean; busy: boolean; act: Act }) {
   const [wp, setWp] = useState({ site: "", user: "", pass: "" })
+  const [shop, setShop] = useState({ platform: "wordpress", shop: "", clientId: "", clientSecret: "" })
   const [adding, setAdding] = useState(false)
   if (!extras) return null
   const L = EXTRA_LABEL[product]
@@ -101,12 +103,39 @@ export function ExtraProfiles({ product, extras, sub, mainName, mainConnected, b
                 className="space-y-2"
                 onSubmit={async (e) => {
                   e.preventDefault()
-                  if (await act({ op: "extra-connect", ...wp })) {
+                  const body = shop.platform === "shopify" ? { op: "extra-connect", platform: "shopify", shop: shop.shop, clientId: shop.clientId, clientSecret: shop.clientSecret } : { op: "extra-connect", ...wp }
+                  if (await act(body)) {
                     setWp({ site: "", user: "", pass: "" })
+                    setShop({ platform: "wordpress", shop: "", clientId: "", clientSecret: "" })
                     setAdding(false)
                   }
                 }}
               >
+                <label className="block">
+                  <span className={small}>The site runs on</span>
+                  <select value={shop.platform} onChange={(e) => setShop({ ...shop, platform: e.target.value })} className={field}>
+                    <option value="wordpress">WordPress</option>
+                    <option value="shopify">Shopify</option>
+                  </select>
+                </label>
+                {shop.platform === "shopify" ? (
+                  <>
+                    <ShopifySteps />
+                    <label className="block">
+                      <span className={small}>Store address</span>
+                      <input value={shop.shop} onChange={(e) => setShop({ ...shop, shop: e.target.value })} placeholder="mystore.myshopify.com" className={field} required autoComplete="off" />
+                    </label>
+                    <label className="block">
+                      <span className={small}>Client ID</span>
+                      <input value={shop.clientId} onChange={(e) => setShop({ ...shop, clientId: e.target.value })} className={field + " font-mono"} required={!/^shpat_/i.test(shop.clientSecret.trim())} autoComplete="off" />
+                    </label>
+                    <label className="block">
+                      <span className={small}>Client secret (or an old shpat_ token)</span>
+                      <input value={shop.clientSecret} onChange={(e) => setShop({ ...shop, clientSecret: e.target.value })} className={field + " font-mono"} type="password" required autoComplete="new-password" />
+                    </label>
+                  </>
+                ) : (
+                  <>
                 <label className="block">
                   <span className={small}>Website address</span>
                   <input value={wp.site} onChange={(e) => setWp({ ...wp, site: e.target.value })} placeholder="https://yoursite.com" className={field} required />
@@ -119,6 +148,8 @@ export function ExtraProfiles({ product, extras, sub, mainName, mainConnected, b
                   <span className={small}>Application Password (Users → Profile → Application Passwords)</span>
                   <input value={wp.pass} onChange={(e) => setWp({ ...wp, pass: e.target.value })} className={field + " font-mono"} required autoComplete="off" />
                 </label>
+                  </>
+                )}
                 <div className="flex gap-2">
                   <button type="submit" className={primary} disabled={busy}>
                     {busy ? "Checking…" : "Add this site"}
@@ -130,7 +161,7 @@ export function ExtraProfiles({ product, extras, sub, mainName, mainConnected, b
               </form>
             ) : (
               <button type="button" className={primary} onClick={() => setAdding(true)}>
-                <Plus className="h-4 w-4" /> Add another WordPress site
+                <Plus className="h-4 w-4" /> Add another website
               </button>
             )
           ) : (

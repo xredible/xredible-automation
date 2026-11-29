@@ -1,9 +1,9 @@
 // /dashboard/me/meta | blog | newsletter — the signed-in customer's other Autopilot tools.
 // GET  → { sub, channel, items, contacts?, ready }
-// POST { op: "settings", ...fields } | { op: "connect", ... } (WordPress / email) | { op: "page", pageId } (Facebook Page)
+// POST { op: "settings", ...fields } | { op: "connect", ... } (WordPress, Shopify { platform: "shopify", shop, clientId, clientSecret, blog? } / email) | { op: "page", pageId } (Facebook Page)
 //      { op: "disconnect" } | { op: "generate", count } | { op: "contacts-add", text } | { op: "contact-remove", id }
 //      { op: "approve"|"unapprove"|"reject"|"edit"|"reschedule"|"test", id, … }
-//      Extra profiles: { op: "extra-connect", site, user, pass } (WordPress) | { op: "extra-page", pageId } (Facebook)
+//      Extra profiles: { op: "extra-connect", site, user, pass } (WordPress) or { platform: "shopify", shop, clientId, clientSecret } (Shopify) | { op: "extra-page", pageId } (Facebook)
 //      | { op: "extra-remove", id } | { op: "extra-cancel" } | { op: "send-to", id, profile } (where a post goes; 0 = main)
 
 import { NextResponse, after } from "next/server"
@@ -20,6 +20,7 @@ import {
   channelFor,
   connectSmtp,
   connectWordPress,
+  connectShopify,
   contactsFor,
   disconnect,
   isTool,
@@ -31,6 +32,7 @@ import {
   sourcesDue,
   pickPage,
   connectExtraWordPress,
+  connectExtraShopify,
   extrasView,
   pickExtraPage,
   removeContact,
@@ -118,7 +120,7 @@ export async function POST(request: Request, ctx: Ctx) {
       if (!before?.settings.about && saved.settings.about && saved.connected && !items.some((i) => i.status === "draft" || i.status === "approved")) await requestToolDrafts(owner, product, 3).catch(() => {})
     } else if (op === "connect" && product !== "meta") {
       if (!tokenKeySet()) throw new Error("Connecting is being switched on. Please try again soon.")
-      if (product === "blog") await connectWordPress(owner, b)
+      if (product === "blog") await (b.platform === "shopify" ? connectShopify(owner, b) : connectWordPress(owner, b))
       else await connectSmtp(owner, b)
       const ch = await channelFor(owner, product)
       const items = await itemsFor(owner, product)
@@ -130,7 +132,7 @@ export async function POST(request: Request, ctx: Ctx) {
       if (ch?.settings.about && !items.length) await requestToolDrafts(owner, product, 3).catch(() => {})
     } else if (op === "extra-connect" && product === "blog") {
       if (!tokenKeySet()) throw new Error("Connecting is being switched on. Please try again soon.")
-      await connectExtraWordPress(owner, b)
+      await (b.platform === "shopify" ? connectExtraShopify(owner, b) : connectExtraWordPress(owner, b))
     } else if (op === "extra-page" && product === "meta") {
       await pickExtraPage(owner, String(b.pageId || ""))
     } else if (op === "extra-cancel" && product === "meta") {

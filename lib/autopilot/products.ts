@@ -49,8 +49,8 @@ export const PRODUCTS: Record<ProductKey, Product> = {
   },
   blog: {
     key: "blog",
-    name: "Blog Writer for WordPress",
-    tagline: "SEO articles on your topics, approved by you, published to your WordPress site on schedule.",
+    name: "Blog Writer for WordPress & Shopify",
+    tagline: "SEO articles on your topics, approved by you, published to your WordPress or Shopify site on schedule.",
     unit: "articles",
     trial: 3,
     live: true,
@@ -120,7 +120,7 @@ export const cleanExtra = (p: ProductKey, v: unknown) => (canHaveExtra(p) ? Math
 export const EXTRA_LABEL: Record<ProductKey, { one: string; many: string }> = {
   linkedin: { one: "LinkedIn profile", many: "LinkedIn profiles" },
   meta: { one: "Facebook Page + Instagram", many: "Facebook Pages + Instagram" },
-  blog: { one: "WordPress site", many: "WordPress sites" },
+  blog: { one: "website", many: "websites" },
   newsletter: { one: "sending address", many: "sending addresses" },
 }
 /** "+ 2 extra LinkedIn profiles" (empty for none). */

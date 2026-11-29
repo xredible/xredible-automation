@@ -2,7 +2,7 @@
 //
 // Server-only business rules for the other Autopilot tools:
 //   meta        Instagram + Facebook Autopilot
-//   blog        Blog Writer for WordPress
+//   blog        Blog Writer for WordPress or Shopify (meta.platform "shopify"; WordPress when unset)
 //   newsletter  Email Newsletter Autopilot
 // Settings and sealed access live in XD Channels, drafts in XD Items, subscribers in XD Contacts.
 // Trials, plans and payments are shared with LinkedIn Autopilot (service.ts).
@@ -14,6 +14,7 @@ import { ensureTrial, subFor } from "./service"
 import { SITE } from "./linkedin"
 import { metaPublish, type MetaPage } from "./meta"
 import { cleanSite, wpPublish, wpVerify } from "./wordpress"
+import { cleanShop, shopifyCreateBlog, shopifyPublish, shopifyVerify, type ShopifyCred } from "./shopify"
 import { buildIssue, isEmailTemplate, smtpVerify, transport, type EmailKit, type EmailTemplate, type Smtp } from "./mail"
 import { kitFor } from "./brandkit"
 import { addExtra, extraFor, isSideRow, pendingPages, setPendingPages, targetFor, viewExtras } from "./profiles"
@@ -230,6 +231,40 @@ export async function connectWordPress(email: string, input: Obj) {
   const host = site.replace(/^https?:\/\//, "")
   await setConnection(email, "blog", { connName: host, connKey: `wp:${host}`, meta: { site, user }, secret: { pass }, connected: true })
   await guardTrial(email, "blog", `wp:${host}`, "website")
+}
+
+// Shopify (meta.platform = "shopify"; the secret is the app's Client ID + secret, or an old shpat_ token)
+
+function shopifyCred(input: Obj): ShopifyCred {
+  const clientId = clip(input.clientId, 120)
+  const secret = String(input.clientSecret || "").trim()
+  // An old admin-created custom app gives an Admin API access token instead (shpat_…).
+  if (/^shpat_[a-f0-9]{20,}$/i.test(secret)) return { token: secret }
+  if (!clientId || secret.length < 16) throw new Error("Enter the Client ID and Client secret of your Shopify app.")
+  return { clientId, clientSecret: secret }
+}
+
+/** Checks the store and picks the blog: the one named in "blog", else the first, else a new "News" blog. */
+async function shopifyConnection(input: Obj) {
+  const shop = await cleanShop(String(input.shop || ""))
+  const cred = shopifyCred(input)
+  const v = await shopifyVerify(shop, cred)
+  const want = clip(input.blog, 80).toLowerCase()
+  const blog = (want && v.blogs.find((b) => b.title.toLowerCase() === want || b.handle === want)) || v.blogs[0] || (await shopifyCreateBlog(shop, cred))
+  const host = v.url.replace(/^https?:\/\//, "")
+  return { name: `${v.name} (${host})`, key: `shop:${shop}`, meta: { platform: "shopify", shop, site: v.url, storeName: v.name, blogId: blog.id, blogTitle: blog.title }, secret: cred as Obj }
+}
+
+export async function connectShopify(email: string, input: Obj) {
+  const c = await shopifyConnection(input)
+  await setConnection(email, "blog", { connName: c.name, connKey: c.key, meta: c.meta, secret: c.secret, connected: true })
+  await guardTrial(email, "blog", c.key, "website")
+}
+
+export async function connectExtraShopify(email: string, input: Obj) {
+  const c = await shopifyConnection(input)
+  const main = await channelFor(email, "blog")
+  await addExtra(email, "blog", { name: c.name, key: c.key, meta: c.meta, secret: c.secret }, main?.connKey)
 }
 
 // Extra profiles (paid add-on): more Facebook Pages or WordPress sites in the same brand.
@@ -563,11 +598,11 @@ export async function publishItem(id: number): Promise<Result> {
   if (!canPublish(sub)) return block(it, sub, PRODUCTS[it.product].unit)
   const c = await channelFor(it.email, it.product)
   try {
-    if (!c) throw new Error(it.product === "meta" ? "Facebook / Instagram isn't connected." : "Your WordPress site isn't connected.")
+    if (!c) throw new Error(it.product === "meta" ? "Facebook / Instagram isn't connected." : "Your website isn't connected.")
     // An extra profile (Page or site) when the post was set to go there; otherwise the main one.
     const extra = await targetFor(it.email, it.product, it.design.profile)
     const to = extra ? { meta: extra.meta, secretEnc: extra.secretEnc, connected: extra.connected } : { meta: c.meta, secretEnc: c.secretEnc, connected: c.connected }
-    if (!to.connected || !to.secretEnc) throw new Error(it.product === "meta" ? "Facebook / Instagram isn't connected." : "Your WordPress site isn't connected.")
+    if (!to.connected || !to.secretEnc) throw new Error(it.product === "meta" ? "Facebook / Instagram isn't connected." : "Your website isn't connected.")
     const secret = parse(open(to.secretEnc))
     let url = ""
     if (it.product === "meta") {
@@ -580,7 +615,11 @@ export async function publishItem(id: number): Promise<Result> {
     } else {
       const cta = String(c.settings.cta || "").trim()
       const html = mdToHtml(it.text + (cta ? `\n\n${cta}` : ""))
-      const r = await wpPublish(String(to.meta.site), String(to.meta.user), String(secret.pass), { title: it.title, html, excerpt: it.summary, status: c.settings.publishMode === "draft" ? "draft" : "publish" })
+      const status = c.settings.publishMode === "draft" ? "draft" : "publish"
+      const r =
+        to.meta.platform === "shopify"
+          ? await shopifyPublish(String(to.meta.shop), secret as ShopifyCred, { blogId: String(to.meta.blogId || ""), url: String(to.meta.site || ""), author: String(c.settings.name || to.meta.storeName || "") }, { title: it.title, html, excerpt: it.summary, status })
+          : await wpPublish(String(to.meta.site), String(to.meta.user), String(secret.pass), { title: it.title, html, excerpt: it.summary, status })
       url = r.link
       await update("ap_items", id, { status: "posted", postedAt: new Date().toISOString(), ref: r.link, error: "" })
     }
