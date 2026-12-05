@@ -51,6 +51,7 @@ jobs:
       - name: Test (pull request)
         if: github.event_name == 'pull_request'
         run: |
+          python3 tools/ec-carousel/test_render.py
           F="$RUNNER_TEMP/fonts/package"
           python3 tools/ec-carousel/render.py --job tools/ec-carousel/samples/plan-vs-gods-plan.json --out "$RUNNER_TEMP/ok" --fonts "$F" --ov-dir media/ref/hindi-bible --fetch
           test -f "$RUNNER_TEMP/ok/slide-6.jpg"
