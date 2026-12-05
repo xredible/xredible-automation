@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "decoded_source_frame_comparisons": [
+    {
+      "out": 6,
+      "source": 9.0,
+      "foreground_rmse": 8.138549480977614,
+      "frame_tolerance_seconds": 0.067
+    },
+    {
+      "out": 14,
+      "source": 17.0,
+      "foreground_rmse": 2.955039339093615,
+      "frame_tolerance_seconds": 0.067
+    },
+    {
+      "out": 25,
+      "source": 28.0,
+      "foreground_rmse": 3.071354537477782,
+      "frame_tolerance_seconds": 0.067
+    },
+    {
+      "out": 33,
+      "source": 38.6,
+      "foreground_rmse": 20.794381575671792,
+      "frame_tolerance_seconds": 0.067
+    },
+    {
+      "out": 40,
+      "source": 45.6,
+      "foreground_rmse": 11.018703435378656,
+      "frame_tolerance_seconds": 0.067
+    }
+  ],
+  "duration": 48.066667,
+  "frames": 1442,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "integrated_lufs": -14.15,
+  "true_peak_dbtp": -1.84,
+  "silence_intervals": [],
+  "opening_150ms_rms_dbfs": -9.85640532183785,
+  "exported_audio_alignment": [
+    {
+      "out": 6,
+      "source": 9.0,
+      "lag_ms": 0.0,
+      "correlation": 0.9999486682344985
+    },
+    {
+      "out": 14,
+      "source": 17.0,
+      "lag_ms": 0.0,
+      "correlation": 0.9999893864450047
+    },
+    {
+      "out": 25,
+      "source": 28.0,
+      "lag_ms": 0.0,
+      "correlation": 0.9960018906751579
+    },
+    {
+      "out": 33,
+      "source": 38.6,
+      "lag_ms": 0.0,
+      "correlation": 0.9999480782816125
+    },
+    {
+      "out": 40,
+      "source": 45.6,
+      "lag_ms": 0.0,
+      "correlation": 0.999882652247333
+    }
+  ],
+  "source_sha256": "81c28351947bf1f6c9cd8e8e8ae0f484e08e963734eb3d7f086f8bb0b4248daf",
+  "output_sha256": "7f619b016aec0ce78963a414bda1a9f7ece20cf278ce5925a18402fe063cce80",
+  "original_speech_only": true,
+  "music_under_speech": false,
+  "caption_text": "original vidIQ Hindi captions",
+  "timing_gap": "21.74–29.98s phrase boundaries estimated; owner playback review required",
+  "owner_playback_review_required": true,
+  "independent_listening_review": false,
+  "full_hindi_glyphs": true,
+  "contact_sheet_reviewed": true,
+  "phone_cover_reviewed": true,
+  "hindi_caption_source_matches": 23,
+  "video_timebase_normalized": true
+}
