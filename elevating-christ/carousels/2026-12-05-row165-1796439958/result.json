@@ -1,0 +1,11 @@
+{
+ "ok": false,
+ "error": "Renderer error: ValueError: can't measure length of multiline text",
+ "slides": [],
+ "verses": [
+  {
+   "ref": "लूका 2:8",
+   "source": "luke-2.htm"
+  }
+ ]
+}
