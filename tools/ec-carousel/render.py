@@ -182,7 +182,7 @@ def badge(size):
 
 def wrap(d, text, font, maxw):
     lines, cur = [], ''
-    for w in text.split(' '):
+    for w in text.split():
         t = (cur + ' ' + w).strip()
         if d.textlength(t, font=font) <= maxw or not cur:
             cur = t
@@ -236,9 +236,16 @@ def card(im, box, outline=GOLD):
 
 
 def footer(im, B):
-    d = ImageDraw.Draw(im); b = badge(110); im.paste(b, (60, H - 160), b)
-    d.text((190, H - 140), 'Elevating CHRIST', font=B(44, 800), fill=NAVY)
-    d.text((190, H - 92), 'www.elevatingchrist.com', font=B(30, 500), fill=SOFT)
+    lockup = Image.open(os.path.join(HERE, 'assets', 'lockup-horizontal.png')).convert('RGBA')
+    lockup.thumbnail((600, 112), Image.Resampling.LANCZOS)
+    x, y = 54, H - 196
+    shadow = Image.new('RGBA', lockup.size, NAVY + (0,))
+    shadow.putalpha(lockup.getchannel('A').point(lambda v: int(v * .55)))
+    pad = Image.new('RGBA', (lockup.width + 40, lockup.height + 40))
+    pad.alpha_composite(shadow, (20, 22)); pad = pad.filter(ImageFilter.GaussianBlur(5))
+    base = im.convert('RGBA'); base.alpha_composite(pad, (x - 20, y - 20)); base.alpha_composite(lockup, (x, y))
+    im.paste(base.convert('RGB'))
+    ImageDraw.Draw(im).text((x + 125, y + lockup.height + 2), 'www.elevatingchrist.com', font=B(28, 500), fill=SOFT)
 
 
 def tag(d, y, txt, B):
@@ -332,6 +339,48 @@ def text_slide(text, B, seed, last):
     return im
 
 
+def structured_slide(raw):
+    """Queue HI/EN/LABEL fields are layout metadata, never visible prose."""
+    match = re.match(r'^HI:\s*(.*?)\s*\nEN:\s*(.*?)(?:\s*\nLABEL:\s*(.*))?$', raw, re.S)
+    if not match:
+        return None
+    hi, en, label = match.groups()
+    p = parse_slide(hi.strip())
+    p.update(hi=hi.strip(), en=en.strip(), label=(label or '').strip(), structured=True)
+    return p
+
+
+def bilingual_slide(p, B, seed, first=False, last=False):
+    im = heaven(seed); d = ImageDraw.Draw(im)
+    if first:
+        logo = Image.open(os.path.join(HERE, 'assets', 'logo.png')).convert('RGBA')
+        logo.thumbnail((210, 210)); im.paste(logo, ((W-logo.width)//2, 150), logo)
+    label = p['label']
+    if p['kind'] == 'verse':
+        f, lines, step, card_h = measure_verse(d, p['quote'], B)
+        fe = fit(d, p['en'], B, [42, 38, 34], 600, 880, 5)
+        en_lines, en_step = block(d, p['en'], fe, 880)
+        top = max(170, (H-220-card_h-50-len(en_lines)*en_step)//2)
+        if label: tag(d, max(75, top-110), label, B)
+        end = draw_verse_card(im, top, f, lines, step, p['ref'], B)
+        ctext(d, end+45, p['en'], fe, SOFT, 880)
+        if end+45+len(en_lines)*en_step > H-215: raise ContentError('Verse translation exceeds safe text area.')
+    else:
+        fh = fit(d, p['hi'], B, [100, 88, 80, 72, 64], 800, 920, 4)
+        fe = fit(d, p['en'], B, [48, 44, 40, 36], 600, 880, 4)
+        hl, hs = block(d, p['hi'], fh, 920, 1.2); el, es = block(d, p['en'], fe, 880)
+        total = len(hl)*hs+50+len(el)*es
+        y = max(440 if first else 200, (H-200-total)//2)
+        if label: tag(d, max(90,y-120), label, B)
+        if last: card(im,(65,y-35,W-65,y+total+40)); d=ImageDraw.Draw(im)
+        end = ctext(d,y,p['hi'],fh,NAVY,920,1.2)
+        d.line((460,end+15,620,end+15),fill=GOLD,width=5)
+        end = ctext(d,end+50,p['en'],fe,SOFT,880)
+        if end>H-215: raise ContentError('Bilingual copy exceeds safe text area.')
+    footer(im,B)
+    return im
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--job', required=True); ap.add_argument('--out', required=True); ap.add_argument('--fonts', required=True)
@@ -347,14 +396,16 @@ def main():
             raise ContentError('The row has no planned Slide Text (need "1) … | 2) …").')
         if len(slides) > 10:
             raise ContentError('Instagram allows at most 10 slides; the Slide Text has more.')
-        parsed = [parse_slide(s) for s in slides]
+        parsed = [structured_slide(s) or parse_slide(s) for s in slides]
         for p in parsed:  # check every verse before drawing anything
             if p['kind'] == 'verse':
                 result['verses'].append(check_verse(*p['check'], a.ov_dir, a.fetch))
         B = Fonts(a.fonts)
         seed = sum(map(ord, job.get('title', ''))) % 1000
         for i, (raw, p) in enumerate(zip(slides, parsed)):
-            if i == 0 and p['kind'] == 'text':
+            if p.get('structured'):
+                im = bilingual_slide(p, B, seed + i, first=i == 0, last=i == len(slides)-1)
+            elif i == 0 and p['kind'] == 'text':
                 im = cover(raw, B, seed)
             elif p['kind'] == 'verse':
                 im = verse_slide(p, B, seed + i)
