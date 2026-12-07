@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "error": null,
+ "slides": [
+  "slide-1.jpg",
+  "slide-2.jpg",
+  "slide-3.jpg",
+  "slide-4.jpg",
+  "slide-5.jpg",
+  "slide-6.jpg"
+ ],
+ "verses": [
+  {
+   "ref": "लूका 2:8",
+   "source": "luke-2.htm"
+  }
+ ]
+}
