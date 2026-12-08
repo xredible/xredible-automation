@@ -1,0 +1,115 @@
+{
+  "source": "/home/claude/work/ec-fresh-f2/f2-prem-action.mp4",
+  "source_sha256": "3995d8552ae3b06b8b1e6f7eb4d951fd988325751e151cb41540afe6c72567cd",
+  "segments": [
+    [
+      8.3,
+      56.6
+    ]
+  ],
+  "hook": 2.0,
+  "body": 48.3,
+  "verse": 3.5,
+  "end": 1.5,
+  "duration": 55.3,
+  "captions": [
+    [
+      0.049999999999998934,
+      4.5,
+      "लेकिन प्रेम एक क्रिया है, जिसको अंग्रेज़ी में वर्ब कहते हैं।",
+      "But love is a verb, an action word."
+    ],
+    [
+      4.5,
+      7.699999999999999,
+      "प्रेम इमोशन नहीं, प्रेम एक्शन है। हालेलुया!",
+      "Love is not an emotion, love is action. Hallelujah!"
+    ],
+    [
+      7.699999999999999,
+      10.099999999999998,
+      "प्रेम जताने की चीज़ नहीं, उससे बढ़कर के है।",
+      "Love is not just for showing, it is far more."
+    ],
+    [
+      10.099999999999998,
+      13.7,
+      "प्रेम केवल एक्सप्रेस करने की चीज़ नहीं।",
+      "Love is not only something to express."
+    ],
+    [
+      13.7,
+      20.3,
+      "किसी को यह बोलने की चीज़ नहीं है कि आप उससे प्रेम करते हो।",
+      "It is not just telling someone that you love them."
+    ],
+    [
+      20.3,
+      23.599999999999998,
+      "लेकिन उसके लिए आप किस हद तक जा सकते हो,",
+      "But how far can you go for them,"
+    ],
+    [
+      23.599999999999998,
+      26.55,
+      "और वो कर गुज़रना, वो प्रेम है।",
+      "and actually doing it, that is love."
+    ],
+    [
+      27.2,
+      28.099999999999998,
+      "हालेलुया!",
+      "Hallelujah!"
+    ],
+    [
+      28.099999999999998,
+      31.3,
+      "बड़ी-बड़ी चीज़ें बोलना वो प्रेम नहीं है।",
+      "Saying big things is not love."
+    ],
+    [
+      31.3,
+      33.900000000000006,
+      "बड़े-बड़े वायदा करना वो प्रेम नहीं है।",
+      "Making big promises is not love."
+    ],
+    [
+      33.900000000000006,
+      36.0,
+      "लेकिन बिना कुछ कहे,",
+      "But without saying a word,"
+    ],
+    [
+      36.0,
+      39.7,
+      "किसी के लिए किसी भी हद तक गुज़र जाना, वो प्रेम है।",
+      "going to any length for someone, that is love."
+    ],
+    [
+      39.7,
+      40.599999999999994,
+      "हालेलुया!",
+      "Hallelujah!"
+    ],
+    [
+      40.599999999999994,
+      43.3,
+      "मसीह का प्रेम और बाइबल का जो प्रेम है,",
+      "The love of Christ, the love of the Bible,"
+    ],
+    [
+      43.3,
+      46.0,
+      "इसी परिभाषा पर चलता है।",
+      "follows this very definition."
+    ],
+    [
+      46.0,
+      48.3,
+      "आपको पता है, असली मोहब्बत किसने की है?",
+      "Do you know who truly loved?"
+    ]
+  ],
+  "caption_text_source": "vidIQ YouTube transcript wording; vidIQ transcribe_media word timings",
+  "owner_playback_review_required": true
+}
