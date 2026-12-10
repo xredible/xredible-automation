@@ -138,6 +138,17 @@ export async function shopifyToken(shop: string, cred: ShopifyCred): Promise<str
   throw new Error(`Shopify answered ${r.status} when connecting.`)
 }
 
+/** Shopify refused the token for this call (401/403 or "access denied"); detail is Shopify's own words. */
+export class ShopifyDenied extends Error {
+  constructor(public status: number, public detail: string) {
+    super(
+      status === 401
+        ? "Shopify didn't accept the access. Connect the store again."
+        : `The Shopify app is missing the content access. Add read_content and write_content to the app's version, release it, and update the app on your store.${detail ? ` (Shopify said: ${detail.slice(0, 160)})` : ""}`,
+    )
+  }
+}
+
 async function gql<T>(shop: string, token: string, query: string, variables?: Record<string, unknown>): Promise<T> {
   let r: Response
   try {
@@ -151,14 +162,23 @@ async function gql<T>(shop: string, token: string, query: string, variables?: Re
   } catch {
     throw new Error("Couldn't reach your Shopify store.")
   }
-  const j = (await r.json().catch(() => null)) as { data?: T; errors?: { message?: string }[] | string } | null
-  if (r.status === 401) throw new Error("Shopify didn't accept the access. Connect the store again.")
-  if (r.status === 403) throw new Error("The Shopify app is missing the content access. Add read_content and write_content to the app's version, release it, and update the app on your store.")
-  if (!r.ok || !j) throw new Error(`Shopify answered ${r.status}.`)
+  const text = await r.text()
+  let j: { data?: T; errors?: { message?: string }[] | string } | null = null
+  try {
+    j = JSON.parse(text)
+  } catch {}
+  const said = j?.errors ? (typeof j.errors === "string" ? j.errors : j.errors.map((e) => e.message).join("; ")) : text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+  if (r.status === 401 || r.status === 403) {
+    console.warn(`[shopify] ${shop} admin api ${r.status}: ${said.slice(0, 300)}`)
+    throw new ShopifyDenied(r.status, said)
+  }
+  if (!r.ok || !j) throw new Error(`Shopify answered ${r.status}.${said ? ` (${said.slice(0, 160)})` : ""}`)
   if (j.errors) {
-    const msg = typeof j.errors === "string" ? j.errors : j.errors.map((e) => e.message).join("; ")
-    if (/access denied|scope/i.test(msg)) throw new Error("The Shopify app is missing the content access. Add read_content and write_content to the app's version, release it, and update the app on your store.")
-    throw new Error(msg.slice(0, 200) || "Shopify returned an error.")
+    if (/access denied|scope/i.test(said)) {
+      console.warn(`[shopify] ${shop} admin api access denied: ${said.slice(0, 300)}`)
+      throw new ShopifyDenied(403, said)
+    }
+    throw new Error(said.slice(0, 200) || "Shopify returned an error.")
   }
   return j.data as T
 }
@@ -166,13 +186,25 @@ async function gql<T>(shop: string, token: string, query: string, variables?: Re
 /** Checks the access and returns the store, its domain and its blogs. */
 export async function shopifyVerify(shop: string, cred: ShopifyCred): Promise<{ name: string; url: string; blogs: ShopifyBlog[]; scopes: string[] }> {
   const token = await shopifyToken(shop, cred)
+  // A token from the Client ID + secret alone can come back without the store's content access (an app
+  // outside the store's organization gets an app-only token): then the owner approves the app on Shopify.
+  const fromSecretOnly = !cred.token && !cred.access
+  try {
+    return await verifyWith(shop, token)
+  } catch (e) {
+    if (fromSecretOnly && e instanceof ShopifyDenied) throw new ShopifyNeedsApproval()
+    throw e
+  }
+}
+
+async function verifyWith(shop: string, token: string): Promise<{ name: string; url: string; blogs: ShopifyBlog[]; scopes: string[] }> {
   const d = await gql<{
     shop: { name: string; primaryDomain: { url: string } }
     currentAppInstallation: { accessScopes: { handle: string }[] }
     blogs: { nodes: ShopifyBlog[] }
   }>(shop, token, `{ shop { name primaryDomain { url } } currentAppInstallation { accessScopes { handle } } blogs(first: 25) { nodes { id title handle } } }`)
   const scopes = d.currentAppInstallation.accessScopes.map((s) => s.handle)
-  if (!scopes.includes("write_content")) throw new Error("The Shopify app can't write blog posts yet. Add the write_content (and read_content) access to the app's version, release it, and update the app on your store.")
+  if (!scopes.includes("write_content")) throw new ShopifyDenied(403, `this connection has ${scopes.join(", ") || "no access"}`)
   return { name: d.shop.name, url: d.shop.primaryDomain.url.replace(/\/+$/, ""), blogs: d.blogs.nodes, scopes }
 }
 
