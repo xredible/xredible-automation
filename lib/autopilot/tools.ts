@@ -233,7 +233,8 @@ export async function connectWordPress(email: string, input: Obj) {
   await guardTrial(email, "blog", `wp:${host}`, "website")
 }
 
-// Shopify (meta.platform = "shopify"; the secret is the app's Client ID + secret, or an old shpat_ token)
+// Shopify (meta.platform = "shopify"; the secret is the app's Client ID + secret, plus the approved app's
+// renewable token when the store approved it on Shopify, or an old shpat_ token)
 
 function shopifyCred(input: Obj): ShopifyCred {
   const clientId = clip(input.clientId, 120)
@@ -245,9 +246,9 @@ function shopifyCred(input: Obj): ShopifyCred {
 }
 
 /** Checks the store and picks the blog: the one named in "blog", else the first, else a new "News" blog. */
-async function shopifyConnection(input: Obj) {
+async function shopifyConnection(input: Obj, approved?: ShopifyCred) {
   const shop = await cleanShop(String(input.shop || ""))
-  const cred = shopifyCred(input)
+  const cred = approved || shopifyCred(input)
   const v = await shopifyVerify(shop, cred)
   const want = clip(input.blog, 80).toLowerCase()
   const blog = (want && v.blogs.find((b) => b.title.toLowerCase() === want || b.handle === want)) || v.blogs[0] || (await shopifyCreateBlog(shop, cred))
@@ -255,14 +256,15 @@ async function shopifyConnection(input: Obj) {
   return { name: `${v.name} (${host})`, key: `shop:${shop}`, meta: { platform: "shopify", shop, site: v.url, storeName: v.name, blogId: blog.id, blogTitle: blog.title }, secret: cred as Obj }
 }
 
-export async function connectShopify(email: string, input: Obj) {
-  const c = await shopifyConnection(input)
+/** approved: the token from the store owner approving the app on Shopify (see /dashboard/shopify/callback). */
+export async function connectShopify(email: string, input: Obj, approved?: ShopifyCred) {
+  const c = await shopifyConnection(input, approved)
   await setConnection(email, "blog", { connName: c.name, connKey: c.key, meta: c.meta, secret: c.secret, connected: true })
   await guardTrial(email, "blog", c.key, "website")
 }
 
-export async function connectExtraShopify(email: string, input: Obj) {
-  const c = await shopifyConnection(input)
+export async function connectExtraShopify(email: string, input: Obj, approved?: ShopifyCred) {
+  const c = await shopifyConnection(input, approved)
   const main = await channelFor(email, "blog")
   await addExtra(email, "blog", { name: c.name, key: c.key, meta: c.meta, secret: c.secret }, main?.connKey)
 }
@@ -616,10 +618,16 @@ export async function publishItem(id: number): Promise<Result> {
       const cta = String(c.settings.cta || "").trim()
       const html = mdToHtml(it.text + (cta ? `\n\n${cta}` : ""))
       const status = c.settings.publishMode === "draft" ? "draft" : "publish"
-      const r =
-        to.meta.platform === "shopify"
-          ? await shopifyPublish(String(to.meta.shop), secret as ShopifyCred, { blogId: String(to.meta.blogId || ""), url: String(to.meta.site || ""), author: String(c.settings.name || to.meta.storeName || "") }, { title: it.title, html, excerpt: it.summary, status })
-          : await wpPublish(String(to.meta.site), String(to.meta.user), String(secret.pass), { title: it.title, html, excerpt: it.summary, status })
+      let r: { link: string }
+      if (to.meta.platform === "shopify") {
+        // A renewable Shopify token is renewed in place (new refresh token each time): save it whatever happens next.
+        const before = JSON.stringify(secret)
+        try {
+          r = await shopifyPublish(String(to.meta.shop), secret as ShopifyCred, { blogId: String(to.meta.blogId || ""), url: String(to.meta.site || ""), author: String(c.settings.name || to.meta.storeName || "") }, { title: it.title, html, excerpt: it.summary, status })
+        } finally {
+          if (JSON.stringify(secret) !== before) await update("ap_channels", extra ? extra.id : c.id, { secretEnc: seal(JSON.stringify(secret)) }).catch(() => {})
+        }
+      } else r = await wpPublish(String(to.meta.site), String(to.meta.user), String(secret.pass), { title: it.title, html, excerpt: it.summary, status })
       url = r.link
       await update("ap_items", id, { status: "posted", postedAt: new Date().toISOString(), ref: r.link, error: "" })
     }

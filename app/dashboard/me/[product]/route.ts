@@ -6,11 +6,15 @@
 //      Extra profiles: { op: "extra-connect", site, user, pass } (WordPress) or { platform: "shopify", shop, clientId, clientSecret } (Shopify) | { op: "extra-page", pageId } (Facebook)
 //      | { op: "extra-remove", id } | { op: "extra-cancel" } | { op: "send-to", id, profile } (where a post goes; 0 = main)
 
+import { randomBytes } from "node:crypto"
+import { cookies } from "next/headers"
 import { NextResponse, after } from "next/server"
 import { errText, json, signedIn } from "@/lib/autopilot/guard"
 import { ensureTrial } from "@/lib/autopilot/service"
 import { requestToolDrafts } from "@/lib/autopilot/db"
-import { tokenKeySet } from "@/lib/autopilot/crypto"
+import { seal, tokenKeySet } from "@/lib/autopilot/crypto"
+import { SITE } from "@/lib/autopilot/linkedin"
+import { cleanShop, shopifyAuthorizeUrl, shopifyCallbackPath, ShopifyNeedsApproval } from "@/lib/autopilot/shopify"
 import { razorpayConfigured, razorpayKeyId } from "@/lib/autopilot/razorpay"
 import { upiOptions } from "@/lib/autopilot/upi"
 import { metaConfigured } from "@/lib/autopilot/meta"
@@ -78,6 +82,27 @@ async function state(email: string, product: ToolKey) {
 
 type Ctx = { params: Promise<{ product: string }> }
 
+/** Shopify's callback has to come back to the host the customer is on (the state cookie lives there). */
+function siteOrigin(request: Request): string {
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").toLowerCase()
+  const ok = [new URL(SITE).host, "xredible.in", "www.xredible.in"]
+  return ok.includes(host) ? `https://${host}` : SITE
+}
+
+/**
+ * The Shopify app can't use the Client ID + secret alone (not in the store's own organization):
+ * keep what they typed sealed in a 15-minute cookie and send them to Shopify to approve the app.
+ */
+async function shopifyApproval(request: Request, owner: string, b: Record<string, unknown>, extra: boolean) {
+  const shop = await cleanShop(String(b.shop || ""))
+  const clientId = String(b.clientId || "").trim().slice(0, 120)
+  const clientSecret = String(b.clientSecret || "").trim()
+  const state = randomBytes(18).toString("base64url")
+  const jar = await cookies()
+  jar.set("xd_shopify", seal(JSON.stringify({ state, owner, shop, clientId, clientSecret, blog: String(b.blog || "").slice(0, 80), extra })), { httpOnly: true, secure: true, sameSite: "lax", path: "/dashboard", maxAge: 900 })
+  return json({ ok: false, error: "Opening Shopify so you can approve the app…", redirect: shopifyAuthorizeUrl(shop, clientId, siteOrigin(request) + shopifyCallbackPath, state) })
+}
+
 /** New blog drafts get their sources checked in the background, one at a time (see lib/sources). */
 function checkSourcesLater(owner: string, items: { id: number }[]) {
   const due = (items as Parameters<typeof sourcesDue>[0][]).find(sourcesDue)
@@ -120,7 +145,14 @@ export async function POST(request: Request, ctx: Ctx) {
       if (!before?.settings.about && saved.settings.about && saved.connected && !items.some((i) => i.status === "draft" || i.status === "approved")) await requestToolDrafts(owner, product, 3).catch(() => {})
     } else if (op === "connect" && product !== "meta") {
       if (!tokenKeySet()) throw new Error("Connecting is being switched on. Please try again soon.")
-      if (product === "blog") await (b.platform === "shopify" ? connectShopify(owner, b) : connectWordPress(owner, b))
+      if (product === "blog" && b.platform === "shopify") {
+        try {
+          await connectShopify(owner, b)
+        } catch (e) {
+          if (e instanceof ShopifyNeedsApproval) return shopifyApproval(request, owner, b, false)
+          throw e
+        }
+      } else if (product === "blog") await connectWordPress(owner, b)
       else await connectSmtp(owner, b)
       const ch = await channelFor(owner, product)
       const items = await itemsFor(owner, product)
@@ -132,7 +164,14 @@ export async function POST(request: Request, ctx: Ctx) {
       if (ch?.settings.about && !items.length) await requestToolDrafts(owner, product, 3).catch(() => {})
     } else if (op === "extra-connect" && product === "blog") {
       if (!tokenKeySet()) throw new Error("Connecting is being switched on. Please try again soon.")
-      await (b.platform === "shopify" ? connectExtraShopify(owner, b) : connectExtraWordPress(owner, b))
+      if (b.platform === "shopify") {
+        try {
+          await connectExtraShopify(owner, b)
+        } catch (e) {
+          if (e instanceof ShopifyNeedsApproval) return shopifyApproval(request, owner, b, true)
+          throw e
+        }
+      } else await connectExtraWordPress(owner, b)
     } else if (op === "extra-page" && product === "meta") {
       await pickExtraPage(owner, String(b.pageId || ""))
     } else if (op === "extra-cancel" && product === "meta") {

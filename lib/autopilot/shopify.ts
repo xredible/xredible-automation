@@ -2,17 +2,88 @@
 //
 // Server-only. A customer's Shopify store, for Blog Writer articles (Online Store → Blog posts).
 //
-// How the customer connects (Shopify, since 1 Jan 2026 no new "custom apps" in the store admin):
-//   Shopify Dev Dashboard (dev.shopify.com) → Create app "Xredible" → version with the scopes
-//   read_content + write_content → Release → Install on their store → copy Client ID + Client secret.
-// We keep the two sealed and swap them for a 24-hour Admin API token each time we publish
-// (client credentials grant). A store that still has an old admin-created custom app can paste
-// its Admin API access token (shpat_…) instead.
+// Two ways a store connects (Shopify, since 1 Jan 2026 no new "custom apps" in the store admin):
+//  1. App made in the store owner's own Dev Dashboard (same Shopify organization as the store):
+//     we swap the Client ID + secret for a 24-hour Admin API token each time (client credentials grant).
+//  2. App made anywhere else (a Partner organization, custom distribution to the store): Shopify
+//     refuses the client credentials grant ("app and store must be in the same organization"), so the
+//     connect falls back to the authorization code grant: the owner approves the app on Shopify, Shopify
+//     sends them to /dashboard/shopify/callback, and we keep an expiring offline token (1 hour) with its
+//     refresh token (90 days, renewed on every refresh). The app needs these Redirect URLs:
+//       https://www.xredible.in/dashboard/shopify/callback   and   https://xredible.in/dashboard/shopify/callback
+// A store that still has an old admin-created custom app can paste its Admin API access token (shpat_…).
+
+import { createHmac, timingSafeEqual } from "node:crypto"
 
 export const SHOPIFY_API = "2026-07"
 export const SHOPIFY_SCOPES = ["read_content", "write_content"]
 
-export type ShopifyCred = { clientId?: string; clientSecret?: string; token?: string }
+/**
+ * token: an old shpat_ token. access/refresh/expires: from the authorization code grant (expires in ms);
+ * shopifyToken renews access + refresh in place, so the caller saves the cred again when it changed.
+ */
+export type ShopifyCred = { clientId?: string; clientSecret?: string; token?: string; access?: string; refresh?: string; expires?: number }
+
+/** Shopify refused the client credentials grant: the app has to be approved on the store (authorization code grant). */
+export class ShopifyNeedsApproval extends Error {
+  constructor() {
+    super("Shopify needs you to approve the app on your store.")
+  }
+}
+
+export const shopifyCallbackPath = "/dashboard/shopify/callback"
+
+/** Where the store owner approves the app. redirectUri must be one of the app's Redirect URLs. */
+export function shopifyAuthorizeUrl(shop: string, clientId: string, redirectUri: string, state: string): string {
+  const q = new URLSearchParams({ client_id: clientId, scope: SHOPIFY_SCOPES.join(","), redirect_uri: redirectUri, state })
+  return `https://${shop}/admin/oauth/authorize?${q}`
+}
+
+/** Checks Shopify's signature on the callback (hmac over the other query values, sorted). */
+export function shopifyCallbackSigned(query: URLSearchParams, clientSecret: string): boolean {
+  const hmac = query.get("hmac") || ""
+  const rest = [...query.entries()].filter(([k]) => k !== "hmac" && k !== "signature").sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  const msg = rest.map(([k, v]) => `${k}=${v}`).join("&")
+  const want = createHmac("sha256", clientSecret).update(msg).digest("hex")
+  const a = Buffer.from(want)
+  const b = Buffer.from(hmac.toLowerCase())
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+type TokenAnswer = { access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string; error_description?: string; errors?: unknown }
+
+async function tokenCall(shop: string, form: Record<string, string>): Promise<{ r: Response; j: TokenAnswer | null }> {
+  let r: Response
+  try {
+    r = await fetch(`https://${shop}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": UA },
+      body: new URLSearchParams(form),
+      cache: "no-store",
+      signal: AbortSignal.timeout(30_000),
+    })
+  } catch {
+    throw new Error("Couldn't reach your Shopify store. Check the store address.")
+  }
+  const text = await r.text()
+  let j: TokenAnswer | null = null
+  try {
+    j = JSON.parse(text)
+  } catch {}
+  return { r, j }
+}
+
+const whyOf = (j: TokenAnswer | null) => `${j?.error || ""} ${j?.error_description || ""} ${typeof j?.errors === "string" ? j.errors : ""}`.toLowerCase()
+
+/** After the owner approves the app: swaps the one-time code for an expiring offline token + refresh token. */
+export async function shopifyExchangeCode(shop: string, clientId: string, clientSecret: string, code: string): Promise<ShopifyCred> {
+  const { r, j } = await tokenCall(shop, { client_id: clientId, client_secret: clientSecret, code, expiring: "1" })
+  if (!r.ok || !j?.access_token) {
+    if (r.status === 400 || r.status === 401) throw new Error("Shopify didn't accept the app's Client secret. Copy it again from the app's Settings in the Dev Dashboard and connect again.")
+    throw new Error(`Shopify answered ${r.status} when connecting.`)
+  }
+  return { clientId, clientSecret, access: j.access_token, ...(j.refresh_token ? { refresh: j.refresh_token, expires: Date.now() + (Number(j.expires_in) || 3600) * 1000 } : {}) }
+}
 export type ShopifyBlog = { id: string; title: string; handle: string }
 
 const UA = "XredibleAutopilot/1.0"
@@ -38,32 +109,32 @@ export async function cleanShop(input: string): Promise<string> {
   throw new Error("That doesn't look like a Shopify store. Use the address ending in .myshopify.com (Shopify admin → Settings → Domains).")
 }
 
-/** An Admin API token: the pasted one, or a fresh 24-hour one from the Client ID + secret. */
+/**
+ * An Admin API token: the pasted one, the approved app's (renewed when it runs out), or a fresh 24-hour
+ * one from the Client ID + secret. Throws ShopifyNeedsApproval when the app has to be approved on the store.
+ */
 export async function shopifyToken(shop: string, cred: ShopifyCred): Promise<string> {
   if (cred.token) return cred.token
-  if (!cred.clientId || !cred.clientSecret) throw new Error("Enter the Client ID and Client secret of your Shopify app.")
-  let r: Response
-  try {
-    r = await fetch(`https://${shop}/admin/oauth/access_token`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA },
-      body: new URLSearchParams({ grant_type: "client_credentials", client_id: cred.clientId, client_secret: cred.clientSecret }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(30_000),
-    })
-  } catch {
-    throw new Error("Couldn't reach your Shopify store. Check the store address.")
+  if (cred.access && !cred.refresh) return cred.access // a non-expiring offline token
+  if (cred.access && cred.refresh) {
+    if ((cred.expires || 0) > Date.now() + 120_000) return cred.access
+    if (!cred.clientId || !cred.clientSecret) throw new Error("Your Shopify connection has run out. Connect the store again.")
+    const { r, j } = await tokenCall(shop, { client_id: cred.clientId, client_secret: cred.clientSecret, grant_type: "refresh_token", refresh_token: cred.refresh })
+    if (!r.ok || !j?.access_token) {
+      if (r.status === 400 || r.status === 401) throw new Error("Your Shopify connection has run out (it lasts 90 days without posting). Connect the store again in Blog Writer.")
+      throw new Error(`Shopify answered ${r.status} when renewing the connection.`)
+    }
+    cred.access = j.access_token
+    if (j.refresh_token) cred.refresh = j.refresh_token
+    cred.expires = Date.now() + (Number(j.expires_in) || 3600) * 1000
+    return cred.access
   }
-  const text = await r.text()
-  let j: { access_token?: string; error?: string; error_description?: string; errors?: unknown } | null = null
-  try {
-    j = JSON.parse(text)
-  } catch {}
+  if (!cred.clientId || !cred.clientSecret) throw new Error("Enter the Client ID and Client secret of your Shopify app.")
+  const { r, j } = await tokenCall(shop, { grant_type: "client_credentials", client_id: cred.clientId, client_secret: cred.clientSecret })
   if (r.ok && j?.access_token) return j.access_token
-  const why = `${j?.error || ""} ${j?.error_description || ""} ${typeof j?.errors === "string" ? j.errors : ""}`.toLowerCase()
-  if (why.includes("shop_not_permitted")) throw new Error("Shopify says this app isn't allowed on this store. Create the app in the Dev Dashboard while signed in as the store owner (same Shopify organization as the store), then install it on the store.")
-  if (r.status === 404 || why.includes("not found") || why.includes("cannot be found")) throw new Error("Shopify couldn't find the app on this store. In the Dev Dashboard, release a version and press Install app for this store first.")
-  if (r.status === 400 || r.status === 401) throw new Error("Shopify didn't accept the Client ID and Client secret. Copy both again from the app's Settings in the Dev Dashboard.")
+  // The app isn't in the store's own organization (e.g. a Partner app), isn't installed yet, or Shopify
+  // otherwise refuses this grant: the owner approves it on Shopify instead.
+  if ([400, 401, 403, 404].includes(r.status) || whyOf(j).includes("shop_not_permitted")) throw new ShopifyNeedsApproval()
   throw new Error(`Shopify answered ${r.status} when connecting.`)
 }
 
