@@ -73,7 +73,10 @@ const COPY: Record<Tool, { flow: string; about: string; aboutHint: string; topic
 async function call(product: Tool, body?: Record<string, unknown>): Promise<State | { ok: false; error: string }> {
   try {
     const r = await fetch(`/dashboard/me/${product}`, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" })
-    return await r.json()
+    const j = await r.json()
+    // Shopify: the store owner approves the app on Shopify, which sends them back to the dashboard.
+    if (typeof j?.redirect === "string" && j.redirect.startsWith("https://")) window.location.assign(j.redirect)
+    return j
   } catch {
     return { ok: false, error: "No connection. Try again." }
   }
