@@ -14,6 +14,8 @@ import { BusinessWorkspace } from "./business-workspace"
 import { isWorkspace } from "@/lib/dashboard/business-workspace"
 import { IdeasView } from "@/components/autopilot/ideas-view"
 import { BrandKitView } from "@/components/autopilot/brand-kit"
+import { WorkView } from "@/components/autopilot/work-view"
+import { AutopilotAutomations } from "@/components/autopilot/automations-status"
 import { AdminAnnounce, AdminCoupons, AdminCustomers, AdminHealth, AdminLeads, AdminPayments, AdminRevenue } from "./admin-views"
 import { LinkedInAutopilot } from "@/components/autopilot/customer-app"
 import { ToolApp } from "@/components/autopilot/tool-app"
@@ -84,7 +86,7 @@ export function DashboardApp({ allowed, me }: { allowed: BusinessKey[]; me: Me }
   const workspacePage = isWorkspace(biz) && (view === "automations" || view.startsWith("automation-") || ["ap-ideas", "ap-brand", "settings", "help", "email"].includes(view))
   const account = ACCOUNT_VIEWS.includes(view) || ADMIN_VIEWS.includes(view)
   // Pages that load their own data (no date range).
-  const page = !!tool || account || view === "printables" || (workspacePage && view !== "email")
+  const page = !!tool || account || view === "printables" || (workspacePage && view !== "email") || (biz === "autopilot" && view === "automations")
   const key = state && view !== "overview" && view !== "all-results" && !page ? (view === "schedule" ? sectionKey(biz, "queue", state.start, state.end, state.cmp) : sectionKey(biz, view, state.start, state.end, state.cmp, filters)) : null
   const { data, loading, refresh } = useSection(key)
   const compareLabel = state?.cmp === "prev" ? "previous period" : state?.cmp === "yoy" ? "last year" : null
@@ -221,6 +223,10 @@ export function DashboardApp({ allowed, me }: { allowed: BusinessKey[]; me: Me }
               <BusinessWorkspace key={`${biz}-${view}-${tick}`} biz={biz} view={view} owner={me.role === "admin"} go={go} jump={jump?.biz === biz && jump.view === view ? jump : null} onJumpHandled={() => setJump(null)} emailData={sectionData} compareLabel={isResults ? reportCompareLabel : compareLabel} emailError={data && !data.ok ? data.error : undefined} />
             ) : view === "ap-brand" ? (
               <BrandKitView key={tick} />
+            ) : view === "ap-work" ? (
+              <WorkView key={tick} />
+            ) : biz === "autopilot" && view === "automations" ? (
+              <AutopilotAutomations refreshTick={tick} go={go} />
             ) : view === "ap-ideas" ? (
               <IdeasView key={tick} go={go} />
             ) : view === "admin-revenue" ? (
@@ -262,7 +268,7 @@ export function DashboardApp({ allowed, me }: { allowed: BusinessKey[]; me: Me }
               biz === "nestoodle" ? <PrintablesView key={`${biz}-${tick}`} /> : <GenericPrintables key={`${biz}-${tick}`} biz={biz} />
             ) : view === "overview" ? (
               <Overview key={`${me.email}-${biz}`} account={me.email} biz={biz} start={state.start} end={state.end} cmp={state.cmp} compareLabel={compareLabel} go={go} refreshTick={tick} />
-            ) : view === "all-results" && isWorkspace(biz) ? (
+            ) : view === "all-results" && (isWorkspace(biz) || biz === "autopilot") ? (
               <ResultsSummary key={`${me.email}-${biz}`} account={me.email} biz={biz} start={state.start} end={state.end} cmp={state.cmp} refreshTick={tick} go={go} />
             ) : !data ? (
               <SectionSkeleton />
