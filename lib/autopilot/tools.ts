@@ -14,7 +14,7 @@ import { ensureTrial, subFor } from "./service"
 import { SITE } from "./linkedin"
 import { metaPublish, type MetaPage } from "./meta"
 import { cleanSite, wpPublish, wpVerify } from "./wordpress"
-import { cleanShop, shopifyCreateBlog, shopifyPublish, shopifyVerify, type ShopifyCred } from "./shopify"
+import { cleanShop, ShopifyDenied, ShopifyNeedsApproval, shopifyCreateBlog, shopifyPublish, shopifyVerify, type ShopifyCred } from "./shopify"
 import { buildIssue, isEmailTemplate, smtpVerify, transport, type EmailKit, type EmailTemplate, type Smtp } from "./mail"
 import { kitFor } from "./brandkit"
 import { addExtra, extraFor, isSideRow, pendingPages, setPendingPages, targetFor, viewExtras } from "./profiles"
@@ -247,8 +247,19 @@ function shopifyCred(input: Obj): ShopifyCred {
 
 /** Checks the store and picks the blog: the one named in "blog", else the first, else a new "News" blog. */
 async function shopifyConnection(input: Obj, approved?: ShopifyCred) {
-  const shop = await cleanShop(String(input.shop || ""))
   const cred = approved || shopifyCred(input)
+  try {
+    return await shopifyConnectionWith(input, cred)
+  } catch (e) {
+    // Any refusal of a token made from the Client ID + secret alone (checking the store or making its
+    // first blog): the owner approves the app on Shopify instead, which gives a token with content access.
+    if (e instanceof ShopifyDenied && !cred.token && !cred.access) throw new ShopifyNeedsApproval()
+    throw e
+  }
+}
+
+async function shopifyConnectionWith(input: Obj, cred: ShopifyCred) {
+  const shop = await cleanShop(String(input.shop || ""))
   const v = await shopifyVerify(shop, cred)
   const want = clip(input.blog, 80).toLowerCase()
   const blog = (want && v.blogs.find((b) => b.title.toLowerCase() === want || b.handle === want)) || v.blogs[0] || (await shopifyCreateBlog(shop, cred))

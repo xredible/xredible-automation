@@ -144,7 +144,7 @@ export class ShopifyDenied extends Error {
     super(
       status === 401
         ? "Shopify didn't accept the access. Connect the store again."
-        : `The Shopify app is missing the content access. Add read_content and write_content to the app's version, release it, and update the app on your store.${detail ? ` (Shopify said: ${detail.slice(0, 160)})` : ""}`,
+        : `The Shopify app is missing the content access. Add read_content and write_content to the app's version, release it, and update the app on your store. (Shopify said: ${detail ? detail.slice(0, 160) : `error ${status}`})`,
     )
   }
 }
