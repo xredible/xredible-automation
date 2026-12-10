@@ -173,4 +173,9 @@ export type BlogPost = {
 export type BlogData = { ok: true; section: "blog"; generatedAt: string; posts: BlogPost[]; topics: BlogTopic[]; notes?: string[] }
 export type BlogPostData = { ok: true; section: "blogpost"; generatedAt: string; post: BlogPost & { content: string }; topic: BlogTopic | null }
 
-export type AnySection = SectionData | QueueData | BlogData | BlogPostData | SectionError
+/** Autopilot Blog page: the store's own articles plus Blog Writer's drafts and scheduled articles. */
+export type ApArticle = { id: string; title: string; url: string; published: boolean; publishedAt: string | null; words: number; summary: boolean; image: boolean | null; byUs: boolean }
+export type ApBlogItem = { id: number; title: string; status: string; when: string | null; words: number; summary: boolean; error: string }
+export type ApBlogData = { ok: true; section: "blog"; generatedAt: string; site: { name: string; url: string; platform: string; blog: string } | null; articles: ApArticle[]; items: ApBlogItem[]; error?: string }
+
+export type AnySection = SectionData | QueueData | BlogData | BlogPostData | ApBlogData | SectionError

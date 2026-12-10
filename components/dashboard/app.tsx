@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Check, ChevronDown, ChevronsUpDown, RefreshCw, X } from "lucide-react"
-import type { BlogData, QueueData, SectionData, ToolSummary } from "@/lib/dashboard/types"
+import type { ApBlogData, BlogData, QueueData, SectionData, ToolSummary } from "@/lib/dashboard/types"
 import { ACCOUNT_VIEWS, ADMIN_VIEWS, BUSINESSES, TOOL_VIEW, hubOf, viewsOf, type BusinessKey } from "@/lib/dashboard/businesses"
 import { AnnouncementBanner, BillingView, BrandSwitcher, ChatWidget, HelpView, SettingsView, VerifyBanner, ViewAsBanner } from "@/components/autopilot/account-views"
 import { SearchJump } from "./search-jump"
@@ -15,6 +15,7 @@ import { isWorkspace } from "@/lib/dashboard/business-workspace"
 import { IdeasView } from "@/components/autopilot/ideas-view"
 import { BrandKitView } from "@/components/autopilot/brand-kit"
 import { WorkView } from "@/components/autopilot/work-view"
+import { AutopilotBlog } from "@/components/autopilot/blog-page"
 import { AutopilotAutomations } from "@/components/autopilot/automations-status"
 import { AdminAnnounce, AdminCoupons, AdminCustomers, AdminHealth, AdminLeads, AdminPayments, AdminRevenue } from "./admin-views"
 import { LinkedInAutopilot } from "@/components/autopilot/customer-app"
@@ -278,6 +279,8 @@ export function DashboardApp({ allowed, me }: { allowed: BusinessKey[]; me: Me }
               </Notice>
             ) : view === "schedule" ? (
               <ScheduleView biz={biz} data={data as QueueData} start={state.start} end={state.end} />
+            ) : view === "blog" && biz === "autopilot" ? (
+              <AutopilotBlog data={data as ApBlogData} go={go} />
             ) : view === "blog" ? (
               <BlogView biz={biz} data={data as BlogData} onChanged={refresh} />
             ) : (

@@ -240,3 +240,27 @@ export async function shopifyPublish(
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+
+export type ShopifyArticle = { id: string; title: string; url: string; published: boolean; publishedAt: string | null; words: number; summary: boolean; image: boolean; tags: string[]; author: string }
+
+/** The store's newest blog articles (every blog), for the dashboard's Blog page. */
+export async function shopifyArticles(shop: string, cred: ShopifyCred, site: string, first = 50): Promise<ShopifyArticle[]> {
+  const token = await shopifyToken(shop, cred)
+  const d = await gql<{
+    articles: { nodes: { id: string; title: string; handle: string; isPublished: boolean; publishedAt: string | null; summary: string | null; body: string | null; image: { url: string } | null; tags: string[]; author: { name: string } | null; blog: { handle: string } }[] }
+  }>(shop, token, `query($n: Int!) { articles(first: $n, sortKey: PUBLISHED_AT, reverse: true) { nodes { id title handle isPublished publishedAt summary body image { url } tags author { name } blog { handle } } } }`, { n: Math.max(1, Math.min(100, first)) })
+  const text = (html: string | null) => (html || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ")
+  const base = site.replace(/\/+$/, "") || `https://${shop}`
+  return d.articles.nodes.map((a) => ({
+    id: a.id,
+    title: a.title,
+    url: `${base}/blogs/${a.blog.handle}/${a.handle}`,
+    published: a.isPublished,
+    publishedAt: a.publishedAt,
+    words: text(a.body).split(/\s+/).filter(Boolean).length,
+    summary: text(a.summary).trim().length > 20,
+    image: !!a.image?.url,
+    tags: a.tags || [],
+    author: a.author?.name || "",
+  }))
+}

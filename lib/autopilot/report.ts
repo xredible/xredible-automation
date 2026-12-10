@@ -6,9 +6,10 @@
 // from the customer's connected Instagram / Facebook (Graph API) and our own newsletter events.
 
 import { isFormat, parseDesign } from "./formats"
-import type { Column, ItemRow, Kpi, Point, QueueData, QueueItem, Range, SectionData, ToolSummary } from "@/lib/dashboard/types"
-import { rows } from "./db"
-import { open } from "./crypto"
+import type { ApBlogData, Column, ItemRow, Kpi, Point, QueueData, QueueItem, Range, SectionData, ToolSummary } from "@/lib/dashboard/types"
+import { rows, update } from "./db"
+import { open, seal } from "./crypto"
+import { shopifyArticles, type ShopifyCred } from "./shopify"
 import { graph } from "./meta"
 import { postUrl } from "./linkedin"
 import { postsFor, subsFor, type LiPost } from "./service"
@@ -446,6 +447,44 @@ async function articles(email: string, r: Range): Promise<SectionData> {
   })
 }
 
+/** The Blog page: the store's own articles (Shopify) with simple SEO checks, and what Blog Writer has lined up. */
+async function blogPage(email: string): Promise<ApBlogData> {
+  const [all, ch] = await Promise.all([itemsOf(email), channelFor(email, "blog")])
+  const mine = all.filter((i) => i.product === "blog" && i.status !== "rejected")
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length
+  const out: ApBlogData = {
+    ok: true,
+    section: "blog",
+    generatedAt: new Date().toISOString(),
+    site: ch?.connected ? { name: ch.connName, url: String(ch.meta.site || ""), platform: ch.meta.platform === "shopify" ? "Shopify" : "WordPress", blog: String(ch.meta.blogTitle || "") } : null,
+    articles: [],
+    items: mine
+      .filter((i) => i.status !== "posted")
+      .map((i) => ({ id: i.id, title: i.title, status: STATUS[i.status] || "Draft", when: i.scheduledAt, words: words(i.text), summary: i.summary.trim().length > 20, error: i.error }))
+      .sort((a, b) => Date.parse(a.when || "9999") - Date.parse(b.when || "9999")),
+  }
+  const ours = new Set(mine.flatMap((i) => i.ref.split(" ")).filter((u) => u.startsWith("https://")).map((u) => u.replace(/\/+$/, "")))
+  if (ch?.connected && ch.meta.platform === "shopify" && ch.secretEnc) {
+    const secret = JSON.parse(open(ch.secretEnc)) as ShopifyCred
+    const before = JSON.stringify(secret)
+    try {
+      out.articles = (await shopifyArticles(String(ch.meta.shop), secret, String(ch.meta.site || ""))).map((a) => ({ id: a.id, title: a.title, url: a.url, published: a.published, publishedAt: a.publishedAt, words: a.words, summary: a.summary, image: a.image, byUs: ours.has(a.url.replace(/\/+$/, "")) }))
+    } catch (e) {
+      out.error = e instanceof Error ? e.message : "Shopify didn't answer."
+    } finally {
+      // A renewable Shopify token is renewed in place: keep the new one.
+      if (JSON.stringify(secret) !== before) await update("ap_channels", ch.id, { secretEnc: seal(JSON.stringify(secret)) }).catch(() => {})
+    }
+  } else {
+    // WordPress (or not connected): what Blog Writer published, from its own records.
+    out.articles = mine
+      .filter((i) => i.status === "posted")
+      .map((i) => ({ id: String(i.id), title: i.title, url: i.ref.split(" ").find((u) => u.startsWith("https://")) || "", published: true, publishedAt: i.postedAt, words: words(i.text), summary: i.summary.trim().length > 20, image: null, byUs: true }))
+      .sort((a, b) => Date.parse(b.publishedAt || "0") - Date.parse(a.publishedAt || "0"))
+  }
+  return out
+}
+
 async function newsletter(email: string, r: Range): Promise<SectionData> {
   const [items, events, contacts] = await Promise.all([itemsOf(email), rows<Record<string, unknown>>("ap_events", { col: "owner", val: email }), contactsFor(email)])
   const issues = items.filter((i) => i.product === "newsletter" && (i.status === "posted" || i.progress > 0) && i.postedAt !== undefined)
@@ -520,6 +559,7 @@ export async function loadAutopilotSection(email: string, name: string, search: 
     if (name === "instagram") return { status: 200, body: await instagram(email, r) }
     if (name === "facebook") return { status: 200, body: await facebook(email, r) }
     if (name === "linkedin") return { status: 200, body: await linkedin(email, r) }
+    if (name === "blog") return { status: 200, body: await blogPage(email) }
     if (name === "articles") return { status: 200, body: await articles(email, r) }
     if (name === "newsletter") return { status: 200, body: await newsletter(email, r) }
     if (name === "ads") return { status: 200, body: autopilotAds(Object.fromEntries(search)) }
