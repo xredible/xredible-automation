@@ -148,7 +148,7 @@ export function ResultsSummary({
   go,
 }: {
   account: string;
-  biz: WorkspaceBusiness;
+  biz: WorkspaceBusiness | "autopilot";
   start: string;
   end: string;
   cmp: string;

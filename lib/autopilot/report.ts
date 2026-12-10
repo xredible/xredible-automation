@@ -168,7 +168,7 @@ async function queue(email: string): Promise<QueueData & { tools: ToolSummary[] 
     list.push({
       row: rowOf("item", it.id),
       title: it.title,
-      platform: meta ? (targets === "facebook" ? "Facebook" : "Instagram") : it.product === "blog" ? "WordPress" : "Email",
+      platform: meta ? (targets === "facebook" ? "Facebook" : "Instagram") : it.product === "blog" ? (ch.blog?.meta?.platform === "shopify" ? "Shopify" : "WordPress") : "Email",
       format: meta ? (it.format === "carousel" || it.format === "photo" ? it.format : "image") : it.product === "blog" ? "post" : "newsletter",
       postType: meta && targets === "both" ? "Instagram + Facebook" : "",
       mode: it.product === "blog" ? "wordpress" : it.product === "newsletter" ? "email" : "auto",

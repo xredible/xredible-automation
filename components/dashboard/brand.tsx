@@ -1,7 +1,7 @@
 // Platform names, colours and icons used across the dashboard.
 
 import type { ReactNode } from "react"
-import { Palette, BadgeIndianRupee, Coins, CalendarDays, CircleQuestionMark, CreditCard, HeartPulse, Lightbulb, Megaphone, Receipt, TicketPercent, Users, CalendarCheck, FileText, Globe, LayoutDashboard, Mail, MailOpen, MousePointerClick, Newspaper, PenLine, Pin, Printer, Search, Settings, Target, TrendingUp } from "lucide-react"
+import { ClipboardList, Palette, BadgeIndianRupee, Coins, CalendarDays, CircleQuestionMark, CreditCard, HeartPulse, Lightbulb, Megaphone, Receipt, TicketPercent, Users, CalendarCheck, FileText, Globe, LayoutDashboard, Mail, MailOpen, MousePointerClick, Newspaper, PenLine, Pin, Printer, Search, Settings, Target, TrendingUp } from "lucide-react"
 
 // lucide-react 1.x has no brand icons, so these are simple line glyphs in the same style.
 type IconProps = { className?: string; "aria-hidden"?: boolean }
@@ -40,6 +40,7 @@ export const PLATFORM: Record<string, PlatformMeta> = {
   adsense: { label: "Ad earnings", short: "Earnings", color: "#b7791f", ...i(Coins) },
   ads: { label: "Paid ads", short: "Paid ads", color: "#d9480f", ...i(Target) },
   linkedin: { label: "LinkedIn", short: "LinkedIn", color: "#0a66c2", ...i(Linkedin) },
+  shopify: { label: "Shopify blog post", short: "Blog", color: "#5e8e3e", ...i(FileText) },
   wordpress: { label: "Blog post", short: "Blog", color: "#21759b", ...i(FileText) },
   results: { label: "Results", short: "Results", color: "#0a66c2", ...i(TrendingUp) },
   email: { label: "Email list", short: "Email", color: "#86651a", ...i(Mail) },
@@ -55,6 +56,7 @@ export const PLATFORM: Record<string, PlatformMeta> = {
   settings: { label: "Settings", short: "Settings", color: "#10203f", ...i(Settings) },
   help: { label: "Help", short: "Help", color: "#10203f", ...i(CircleQuestionMark) },
   "ap-ideas": { label: "Ideas", short: "Ideas", color: "#d4ad4b", ...i(Lightbulb) },
+  "ap-work": { label: "Our work & SEO", short: "Our work", color: "#0f7b5a", ...i(ClipboardList) },
   "ap-brand": { label: "Brand kit", short: "Brand kit", color: "#c13584", ...i(Palette) },
   "admin-revenue": { label: "Revenue", short: "Revenue", color: "#10203f", ...i(BadgeIndianRupee) },
   "admin-customers": { label: "Customers", short: "Customers", color: "#10203f", ...i(Users) },

@@ -38,6 +38,7 @@ export type ViewName =
   | "ap-newsletter"
   | "ap-ideas"
   | "ap-brand"
+  | "ap-work"
   | "settings"
   | "billing"
   | "help"
@@ -190,9 +191,9 @@ export const BUSINESSES: Record<BusinessKey, Business> = {
     subtitle: "Xredible Autopilot",
     icon: "/dashboard/xredible.svg",
     nav: [
-      { group: "", items: ["overview", "schedule", "ap-ideas", "ap-brand"] },
-      { group: "Results", items: ["instagram", "facebook", "linkedin", "articles", "newsletter"] },
-      { group: "Automations", items: ["ap-linkedin", "ap-meta", "ap-blog", "ap-newsletter", "printables"] },
+      { group: "", items: ["overview", "schedule", "ap-work", "ap-ideas", "ap-brand"] },
+      { group: "Results", items: ["all-results", "instagram", "facebook", "linkedin", "articles", "newsletter"] },
+      { group: "Automations", items: ["automations", "ap-linkedin", "ap-meta", "ap-blog", "ap-newsletter", "printables"] },
       { group: "Ads", items: ["ads"] },
       { group: "Account", items: ["billing", "settings", "help"] },
       { group: "Admin", items: ["admin-revenue", "admin-customers", "admin-leads", "admin-payments", "admin-coupons", "admin-announce", "admin-health"] },
@@ -223,7 +224,7 @@ export const BUSINESS_KEYS = (Object.keys(BUSINESSES) as BusinessKey[]).filter((
 
 /** Autopilot views that open a tool's own page (settings, connection, review queue) instead of a report. */
 /** Autopilot account pages (not reports). */
-export const ACCOUNT_VIEWS: ViewName[] = ["settings", "billing", "help", "ap-ideas", "ap-brand"]
+export const ACCOUNT_VIEWS: ViewName[] = ["settings", "billing", "help", "ap-ideas", "ap-brand", "ap-work"]
 
 /** The Admin group (admins only). */
 export const ADMIN_VIEWS: ViewName[] = ["admin-revenue", "admin-customers", "admin-leads", "admin-payments", "admin-coupons", "admin-announce", "admin-health"]
@@ -246,7 +247,7 @@ export type HubKey = "home" | "content" | "results" | "automations" | "brand"
 export type DashboardHub = { key: HubKey; label: string; phoneLabel: string; items: ViewName[] }
 const HUB_PAGES: DashboardHub[] = [
   { key: "home", label: "Home", phoneLabel: "Home", items: ["overview"] },
-  { key: "content", label: "Content", phoneLabel: "Content", items: ["schedule", "ap-ideas", "blog", "printables"] },
+  { key: "content", label: "Content", phoneLabel: "Content", items: ["schedule", "ap-work", "ap-ideas", "blog", "printables"] },
   { key: "results", label: "Results", phoneLabel: "Results", items: ["all-results", "results", "instagram", "facebook", "linkedin", "youtube", "pinterest", "articles", "ga4", "sessions", "gsc", "email", "newsletter", "newsletters", "ads", "adsense"] },
   { key: "automations", label: "Automations", phoneLabel: "Automate", items: ["automations", "automation-writer", "automation-social", "automation-publisher", "automation-shorts", "automation-emails", "automation-pinterest", "automation-images", "automation-youtube-pack", "automation-whatsapp", "automation-live", "ap-linkedin", "ap-meta", "ap-blog", "ap-newsletter"] },
   { key: "brand", label: "Brand & settings", phoneLabel: "More", items: ["ap-brand", "settings", "help", "billing"] },
