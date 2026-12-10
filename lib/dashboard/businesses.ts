@@ -191,14 +191,14 @@ export const BUSINESSES: Record<BusinessKey, Business> = {
     subtitle: "Xredible Autopilot",
     icon: "/dashboard/xredible.svg",
     nav: [
-      { group: "", items: ["overview", "schedule", "ap-work", "ap-ideas", "ap-brand"] },
+      { group: "", items: ["overview", "schedule", "blog", "ap-work", "ap-ideas", "ap-brand"] },
       { group: "Results", items: ["all-results", "instagram", "facebook", "linkedin", "articles", "newsletter"] },
       { group: "Automations", items: ["automations", "ap-linkedin", "ap-meta", "ap-blog", "ap-newsletter", "printables"] },
       { group: "Ads", items: ["ads"] },
       { group: "Account", items: ["billing", "settings", "help"] },
       { group: "Admin", items: ["admin-revenue", "admin-customers", "admin-leads", "admin-payments", "admin-coupons", "admin-announce", "admin-health"] },
     ],
-    sections: ["queue", "instagram", "facebook", "linkedin", "articles", "newsletter", "ads"],
+    sections: ["queue", "blog", "instagram", "facebook", "linkedin", "articles", "newsletter", "ads"],
     picks: [
       { section: "instagram", key: "reach", label: "Instagram accounts reached" },
       { section: "instagram", key: "views", label: "Instagram views" },
