@@ -16,6 +16,8 @@ import { postsFor, subsFor, type LiPost } from "./service"
 import { channelFor, contactsFor, liCardUrl, metaImages, TOOL_KEYS, type Channel, type Item } from "./tools"
 import { canPublish, lapsed, PRODUCTS, remaining } from "./products"
 import { autopilotAds } from "@/lib/dashboard/ads"
+import { loadCustomerWebSection, parseWebSetup } from "@/lib/dashboard/website"
+import { noticesFor } from "./account"
 
 type Result = { status: number; body: unknown }
 
@@ -552,6 +554,30 @@ async function newsletter(email: string, r: Range): Promise<SectionData> {
 
 // ---------- entry point ----------
 
+// ---------- website pages (GA4 / Search Console) ----------
+
+const WEB_PARAMS = ["start", "end", "cmp", "device", "country", "channel", "searchType", "contentType", "source"]
+const webCache = new Map<string, { at: number; body: unknown }>()
+
+/** Website, Visits and Google Search, from the customer's own GA4 property and Search Console site. */
+async function website(email: string, name: string, search: URLSearchParams): Promise<Result> {
+  const query: Record<string, string> = { section: name }
+  for (const k of WEB_PARAMS) {
+    const v = (search.get(k) || "").replace(/[^A-Za-z0-9_ .\-]/g, "").slice(0, 40)
+    if (v) query[k] = v
+  }
+  const key = email + "|" + JSON.stringify(query)
+  const hit = webCache.get(key)
+  if (search.get("fresh") !== "1" && hit && Date.now() - hit.at < 600_000) return { status: 200, body: hit.body }
+  const setup = (await noticesFor(email)).filter((n) => n.kind === "web-setup" && n.key === "google").pop()
+  const r = await loadCustomerWebSection(email, parseWebSetup(setup?.value), query)
+  if (r.status === 200 && (r.body as { ok?: boolean } | null)?.ok) {
+    webCache.set(key, { at: Date.now(), body: r.body })
+    if (webCache.size > 200) webCache.delete(webCache.keys().next().value as string)
+  }
+  return r
+}
+
 export async function loadAutopilotSection(email: string, name: string, search: URLSearchParams): Promise<Result> {
   try {
     const r = range(search)
@@ -563,6 +589,7 @@ export async function loadAutopilotSection(email: string, name: string, search: 
     if (name === "articles") return { status: 200, body: await articles(email, r) }
     if (name === "newsletter") return { status: 200, body: await newsletter(email, r) }
     if (name === "ads") return { status: 200, body: autopilotAds(Object.fromEntries(search)) }
+    if (name === "ga4" || name === "sessions" || name === "gsc") return await website(email, name, search)
     return { status: 400, body: { ok: false, error: "Unknown section." } }
   } catch (e) {
     return { status: 502, body: { ok: false, error: e instanceof Error ? e.message : "Something went wrong." } }
