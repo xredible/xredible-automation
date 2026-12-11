@@ -2,6 +2,9 @@ name: Elevating CHRIST carousel images
 # Dashboard "Make images": n8n workflow 24 starts this with the row's planned Slide Text.
 # Checks every quoted verse against the Hindi O.V. chapter, renders 1080x1350 slides and saves them
 # (plus result.json) to the media branch under elevating-christ/carousels/<dest>/. Never posts anything.
+# Owner 11 Dec 2026: also makes reel.mp4 (the slides as a 9:16 Reel with the church's own song underneath,
+# tools/ec-carousel/reel.py + elevating-christ/music on media) so Instagram/Facebook posts carry music.
+# job_json "music": false skips it; "song": "khushkhabri" | "agape-prem" overrides the automatic choice.
 on:
   workflow_dispatch:
     inputs:
@@ -25,7 +28,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -40,10 +43,13 @@ jobs:
           sparse-checkout: |
             ref/hindi-bible
             elevating-christ/carousels
+            elevating-christ/music
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install pillow==11.0.0
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
       - name: Fonts (Baloo 2 with Devanagari)
         run: |
           mkdir -p "$RUNNER_TEMP/fonts" && cd "$RUNNER_TEMP/fonts"
@@ -55,6 +61,9 @@ jobs:
           F="$RUNNER_TEMP/fonts/package"
           python3 tools/ec-carousel/render.py --job tools/ec-carousel/samples/plan-vs-gods-plan.json --out "$RUNNER_TEMP/ok" --fonts "$F" --ov-dir media/ref/hindi-bible --fetch
           test -f "$RUNNER_TEMP/ok/slide-6.jpg"
+          python3 tools/ec-carousel/reel.py --slides "$RUNNER_TEMP/ok" --music media/elevating-christ/music --job tools/ec-carousel/samples/plan-vs-gods-plan.json
+          test -s "$RUNNER_TEMP/ok/reel.mp4"
+          python3 -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['reel']=='reel.mp4' and r['song'] in ('khushkhabri','agape-prem'), r" "$RUNNER_TEMP/ok/result.json"
           set +e
           python3 tools/ec-carousel/render.py --job tools/ec-carousel/samples/wrong-verse.json --out "$RUNNER_TEMP/bad" --fonts "$F" --ov-dir media/ref/hindi-bible --fetch
           test $? -eq 2 || { echo "wrong verse was not rejected"; exit 1; }
@@ -70,7 +79,13 @@ jobs:
           rm -rf "$OUT" && mkdir -p "$OUT"
           set +e
           python3 tools/ec-carousel/render.py --job "$RUNNER_TEMP/job.json" --out "$OUT" --fonts "$RUNNER_TEMP/fonts/package" --ov-dir media/ref/hindi-bible --fetch
-          echo "code=$?" >> "$GITHUB_ENV"
+          code=$?
+          echo "code=$code" >> "$GITHUB_ENV"
+          # Music Reel from the slides (a failure here leaves the carousel as it is; n8n then posts the slides)
+          if [ "$code" = "0" ] && [ "$(python3 -c 'import json,os; print(json.loads(os.environ["JOB_JSON"]).get("music", True) is not False)')" = "True" ]; then
+            SONG=$(python3 -c 'import json,os; print(json.loads(os.environ["JOB_JSON"]).get("song") or "auto")')
+            python3 tools/ec-carousel/reel.py --slides "$OUT" --music media/elevating-christ/music --song "$SONG" --job "$RUNNER_TEMP/job.json" || echo "reel failed; slides kept"
+          fi
           { echo '### Result'; echo '```'; cat "$OUT/result.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Save to media branch
         if: github.event_name == 'workflow_dispatch'
