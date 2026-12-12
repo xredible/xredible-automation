@@ -46,8 +46,8 @@ def poster(W, H, name, top):
     y = ctext(d, y, 'स्तुति  ·  आराधना  ·  परमेश्वर का वचन', F('700Bold', 50), WHITE, W) + 34
     # two ways to join
     gap = 30; cw = (W - 140 - gap) / 2; ch = 190
-    for i, (big, small, fill, ink, ink2) in enumerate([('चर्च में आएं', 'Come to church', (255, 255, 255), NAVY, (70, 80, 100)),
-                                                       ('YouTube पर', 'Watch online', NAVY, WHITE, GOLDL)]):
+    for i, (big, small, fill, ink, ink2) in enumerate([('ऑफलाइन', 'Offline', (255, 255, 255), NAVY, (70, 80, 100)),
+                                                       ('ऑनलाइन', 'Online · YouTube', NAVY, WHITE, GOLDL)]):
         x = 70 + i * (cw + gap)
         d.rounded_rectangle((x, y, x + cw, y + ch), radius=34, fill=fill, outline=GOLD, width=4)
         if i == 1:
