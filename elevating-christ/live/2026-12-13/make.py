@@ -61,7 +61,7 @@ def thumb():
     d.rounded_rectangle((W / 2 - 330, y, W / 2 + 330, y + 92), radius=46, fill=GOLD)
     d.text((W / 2, y + 46), '13 Dec · सुबह 9:30 बजे', font=F('800ExtraBold', 52), fill=NAVY, anchor='mm')
     y += 120
-    center(d, y, 'स्तुति, आराधना और परमेश्वर का वचन · Brother CM', F('600SemiBold', 38), WHITE, W)
+    center(d, y, 'स्तुति, आराधना और वचन · अतिथि पास्टर', F('600SemiBold', 38), WHITE, W)
     im.save(os.path.join(D, 'thumbnail.jpg'), quality=92)
 
 
@@ -76,7 +76,7 @@ def post(W, H, name, story=False):
     box_h = 300
     d.rounded_rectangle((90, y, W - 90, y + box_h), radius=36, outline=GOLD, width=4, fill=(20, 40, 78))
     yy = y + 38
-    for hi, en in [('9:30  स्तुति और आराधना', 'Praise & Worship'), ('10:30  परमेश्वर का वचन — Brother CM', 'The Word of God')]:
+    for hi, en in [('9:30  स्तुति और आराधना', 'Praise & Worship'), ('10:30  परमेश्वर का वचन — अतिथि पास्टर', 'The Word of God — Guest Pastor')]:
         d.text((140, yy), hi, font=F('700Bold', 50), fill=WHITE); yy += 66
         d.text((140, yy), en, font=F('500Medium', 38), fill=GOLDL); yy += 72
     y += box_h + 50
