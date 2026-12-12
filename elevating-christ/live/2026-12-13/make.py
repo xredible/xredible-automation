@@ -59,7 +59,7 @@ def thumb():
     y = center(d, y, 'रविवार आराधना', F('800ExtraBold', 150), WHITE, W) - 10
     y = center(d, y, 'Sunday Worship & Word', F('700Bold', 70), GOLDL, W) + 18
     d.rounded_rectangle((W / 2 - 330, y, W / 2 + 330, y + 92), radius=46, fill=GOLD)
-    d.text((W / 2, y + 46), '13 Dec · सुबह 9:30 बजे', font=F('800ExtraBold', 52), fill=NAVY, anchor='mm')
+    d.text((W / 2, y + 46), '13 Dec · सुबह 9 बजे', font=F('800ExtraBold', 52), fill=NAVY, anchor='mm')
     y += 120
     center(d, y, 'स्तुति, आराधना और परमेश्वर का वचन', F('600SemiBold', 38), WHITE, W)
     im.save(os.path.join(D, 'thumbnail.jpg'), quality=92)
@@ -70,13 +70,13 @@ def post(W, H, name, story=False):
     y = 120 if not story else 420
     paste_logo(im, 210, (W - 210) / 2, y); y += 250
     y = live_badge(d, 0, y, 50, centerx=W / 2) + 40
-    y = center(d, y, 'कल सुबह 9:30 बजे', F('800ExtraBold', 104), WHITE, W)
+    y = center(d, y, 'कल सुबह 9 बजे', F('800ExtraBold', 104), WHITE, W)
     y = center(d, y, 'YouTube पर LIVE', F('800ExtraBold', 104), GOLDL, W) + 10
-    y = center(d, y, 'Tomorrow · Sunday 13 Dec · 9:30 AM IST', F('700Bold', 50), WHITE, W) + 34
+    y = center(d, y, 'Tomorrow · Sunday 13 Dec · 9:00 AM IST', F('700Bold', 50), WHITE, W) + 34
     box_h = 300
     d.rounded_rectangle((90, y, W - 90, y + box_h), radius=36, outline=GOLD, width=4, fill=(20, 40, 78))
     yy = y + 38
-    for hi, en in [('9:30  स्तुति और आराधना', 'Praise & Worship'), ('10:30  परमेश्वर का वचन', 'The Word of God')]:
+    for hi, en in [('सुबह 9 बजे से  स्तुति और आराधना', 'From 9:00 AM · Praise & Worship'), ('फिर  परमेश्वर का वचन', 'Then · The Word of God')]:
         d.text((140, yy), hi, font=F('700Bold', 50), fill=WHITE); yy += 66
         d.text((140, yy), en, font=F('500Medium', 38), fill=GOLDL); yy += 72
     y += box_h + 50
@@ -98,9 +98,9 @@ def reminder(W, H, name, story=False):
     y = 150 if not story else 460
     paste_logo(im, 210, (W - 210) / 2, y); y += 250
     y = live_badge(d, 0, y, 56, centerx=W / 2) + 46
-    y = center(d, y, 'आज सुबह 9:30 बजे', F('800ExtraBold', 110), WHITE, W)
+    y = center(d, y, 'आज सुबह 9 बजे', F('800ExtraBold', 110), WHITE, W)
     y = center(d, y, 'YouTube पर LIVE', F('800ExtraBold', 110), GOLDL, W) + 10
-    y = center(d, y, 'Today · 9:30 AM IST · Join us live', F('700Bold', 52), WHITE, W) + 40
+    y = center(d, y, 'Today · 9:00 AM IST · Join us live', F('700Bold', 52), WHITE, W) + 40
     d.rounded_rectangle((W / 2 - 360, y, W / 2 + 360, y + 110), radius=55, fill=GOLD)
     d.text((W / 2, y + 55), 'अभी जुड़ें · Join now', font=F('800ExtraBold', 60), fill=NAVY, anchor='mm')
     y += 160
