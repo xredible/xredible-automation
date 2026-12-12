@@ -91,3 +91,23 @@ thumb()
 post(1080, 1350, 'post.jpg')
 post(1080, 1920, 'story.jpg', story=True)
 print('ok')
+
+
+def reminder(W, H, name, story=False):
+    im = bg(W, H); d = ImageDraw.Draw(im)
+    y = 150 if not story else 460
+    paste_logo(im, 210, (W - 210) / 2, y); y += 250
+    y = live_badge(d, 0, y, 56, centerx=W / 2) + 46
+    y = center(d, y, 'आज सुबह 9:30 बजे', F('800ExtraBold', 110), WHITE, W)
+    y = center(d, y, 'YouTube पर LIVE', F('800ExtraBold', 110), GOLDL, W) + 10
+    y = center(d, y, 'Today · 9:30 AM IST · Join us live', F('700Bold', 52), WHITE, W) + 40
+    d.rounded_rectangle((W / 2 - 360, y, W / 2 + 360, y + 110), radius=55, fill=GOLD)
+    d.text((W / 2, y + 55), 'अभी जुड़ें · Join now', font=F('800ExtraBold', 60), fill=NAVY, anchor='mm')
+    y += 160
+    y = center(d, y, 'स्तुति, आराधना और परमेश्वर का वचन', F('700Bold', 50), WHITE, W)
+    center(d, y + 6, 'youtube.com/@ElevatingCHRIST', F('700Bold', 48), GOLDL, W)
+    im.save(os.path.join(D, name), quality=92)
+
+
+reminder(1080, 1350, 'reminder-post.jpg')
+reminder(1080, 1920, 'reminder-story.jpg', story=True)
