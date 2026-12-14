@@ -1,8 +1,34 @@
 {
- "khushkhabri": {"title": "खुशखबरी (Khushkhabri)", "file": "khushkhabri.m4a", "length": 90, "starts": [0],
-   "source": "Elevating CHRIST official song video t3cSAljxU3k, 0:51-2:21 (chorus 'आसमानों से आई है खुशखबरी' onward)",
-   "use": "Christmas, Advent, nativity, good news posts"},
- "agape-prem": {"title": "अगापे प्रेम (Agape Prem)", "file": "agape-prem.m4a", "length": 92, "starts": [48, 0],
-   "source": "Elevating CHRIST song R--8YYZDOPw audio, 0:36-2:08 (full band in; loudest chorus from 1:24 = start 48)",
-   "use": "God's love, grace, the cross and every other post"}
+ "khushkhabri": {
+  "title": "खुशखबरी (Khushkhabri)",
+  "file": "khushkhabri.m4a",
+  "length": 90,
+  "starts": [
+   0
+  ],
+  "source": "Elevating CHRIST official song video t3cSAljxU3k, 0:51-2:21 (chorus 'आसमानों से आई है खुशखबरी' onward)",
+  "use": "Christmas, Advent, nativity, good news posts"
+ },
+ "agape-prem": {
+  "title": "अगापे प्रेम (Agape Prem)",
+  "file": "agape-prem.m4a",
+  "length": 92,
+  "starts": [
+   48,
+   0
+  ],
+  "source": "Elevating CHRIST song R--8YYZDOPw audio, 0:36-2:08 (full band in; loudest chorus from 1:24 = start 48)",
+  "use": "God's love, grace, the cross and every other post"
+ },
+ "khushkhabri-instrumental": {
+  "title": "खुशखबरी — instrumental",
+  "file": "khushkhabri-instrumental.m4a",
+  "length": 128,
+  "starts": [
+   2,
+   0
+  ],
+  "source": "Elevating CHRIST official song video t3cSAljxU3k, 2:06-4:14 (instrumental interlude, no vocals per whisper)",
+  "use": "Background bed under speech: sermon reels, long videos (owner 14 Dec: use Khushkhabri instrumental under reels/long videos). Mix ~17 dB under voice."
+ }
 }
