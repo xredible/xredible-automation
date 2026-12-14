@@ -21,14 +21,14 @@
   "use": "God's love, grace, the cross and every other post"
  },
  "khushkhabri-instrumental": {
-  "title": "खुशखबरी — instrumental",
+  "title": "खुशखबरी — instrumental (official karaoke track)",
   "file": "khushkhabri-instrumental.m4a",
-  "length": 128,
+  "length": 369,
   "starts": [
-   2,
+   51,
    0
   ],
-  "source": "Elevating CHRIST official song video t3cSAljxU3k, 2:06-4:14 (instrumental interlude, no vocals per whisper)",
-  "use": "Background bed under speech: sermon reels, long videos (owner 14 Dec: use Khushkhabri instrumental under reels/long videos). Mix ~17 dB under voice."
+  "source": "Elevating CHRIST official karaoke/instrumental video 9mCbjqOWOFk (full track, no vocals). 51 s = chorus melody.",
+  "use": "Default bed under speech in sermon reels and long videos (owner 14 Dec 2026). Mix about 17 dB under the voice."
  }
 }
