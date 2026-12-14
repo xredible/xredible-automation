@@ -1,0 +1,32 @@
+{
+ "language": "hi",
+ "segments": [
+  {
+   "start": 2.74,
+   "end": 4.18,
+   "text": " नम्षोडा डाल्या मुज� missing",
+   "words": [
+    {
+     "start": 2.74,
+     "end": 3.28,
+     "word": " नम्षोडा"
+    },
+    {
+     "start": 3.28,
+     "end": 3.72,
+     "word": " डाल्या"
+    },
+    {
+     "start": 3.72,
+     "end": 3.94,
+     "word": " मुज�"
+    },
+    {
+     "start": 3.94,
+     "end": 4.18,
+     "word": " missing"
+    }
+   ]
+  }
+ ]
+}
