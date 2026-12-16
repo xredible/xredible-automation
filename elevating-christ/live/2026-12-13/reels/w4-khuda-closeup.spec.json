@@ -1,0 +1,37 @@
+{
+ "src": "w2-full-song.mp4",
+ "captions": [],
+ "verse": "gal4_7",
+ "verse_dur": 5.0,
+ "music": "elevating-christ/music/khushkhabri-instrumental.m4a",
+ "music_start": 51,
+ "end_hi": "पूरी आराधना YouTube पर देखें",
+ "id": "w4-khuda-closeup",
+ "crop": [
+  150,
+  150,
+  1500,
+  844
+ ],
+ "segments": [
+  [
+   129.2,
+   175.8
+  ]
+ ],
+ "hook": [
+  "गुलामी से आज़ाद!",
+  "रविवार आराधना • विशेष गीत"
+ ],
+ "lyric": [
+  "Kevin & Aarun • रविवार आराधना",
+  "अब मैं खौफ का गुलाम नहीं",
+  "मैं खुदा का बेटा हूं"
+ ],
+ "cover": [
+  "मैं खुदा का बेटा हूं",
+  "गुलामी से आज़ाद"
+ ],
+ "cover_t": 140.0,
+ "music_db": 6
+}

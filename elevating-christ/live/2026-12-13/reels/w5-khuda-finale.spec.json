@@ -1,0 +1,37 @@
+{
+ "src": "w2-full-song.mp4",
+ "captions": [],
+ "verse": "gal4_7",
+ "verse_dur": 5.0,
+ "music": "elevating-christ/music/khushkhabri-instrumental.m4a",
+ "music_start": 51,
+ "end_hi": "पूरी आराधना YouTube पर देखें",
+ "id": "w5-khuda-finale",
+ "crop": [
+  0,
+  140,
+  1920,
+  940
+ ],
+ "segments": [
+  [
+   213.0,
+   271.0
+  ]
+ ],
+ "hook": [
+  "पूरी आराधना टीम, एक सुर में",
+  "मैं खुदा का बेटा हूं"
+ ],
+ "lyric": [
+  "विशेष गीत • रविवार आराधना",
+  "अब मैं खौफ का गुलाम नहीं",
+  "मैं खुदा का बेटा हूं"
+ ],
+ "cover": [
+  "मैं खुदा का बेटा हूं",
+  "Kevin & Aarun • रविवार आराधना"
+ ],
+ "cover_t": 240.0,
+ "music_db": 6
+}
