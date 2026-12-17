@@ -5,30 +5,43 @@
   "approval": "template approved 2026-11-10; new article/social content remains subject to owner review",
   "photos": [
     {
-      "alt": "A low cardboard-box fort with a cream blanket, sage cushions and a clear entrance in a family living room.",
+      "alt": "Inflated balloon beside a low string tied between two chairs for supervised indoor volleyball.",
       "review": {
         "approved": true,
+        "score": 10,
         "faceFree": true,
-        "reviewer": "Codex visual review 2026-11-10; no people, text or unsafe items"
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
       }
     },
     {
-      "alt": "Child follows a painter’s tape path on a wooden floor with adult supervision.",
+      "alt": "Sage painter’s tape arranged as a simple path on a clear wooden floor.",
       "review": {
         "approved": true,
+        "score": 10,
         "faceFree": true,
-        "reviewer": "Codex visual review 2026-11-10"
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
       }
     },
     {
-      "alt": "Child taps upside-down kitchen pots with wooden spoons beside an adult.",
+      "alt": "Two upside-down cooking pots and two wooden spoons ready for gentle kitchen drumming.",
       "review": {
         "approved": true,
+        "score": 10,
         "faceFree": true,
-        "reviewer": "Codex visual review 2026-11-10"
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
       }
     }
   ],
+  "website": {
+    "featured": "featured-collage.webp",
+    "quality": 82,
+    "width": 1200,
+    "height": 800,
+    "encoder": "Chromium canvas image/webp quality0.82"
+  },
   "outputs": [
     {
       "file": "pin.jpg",
@@ -41,7 +54,7 @@
         },
         {
           "field": "title",
-          "fontSize": 110,
+          "fontSize": 103,
           "lines": 2
         },
         {
@@ -55,7 +68,7 @@
         1000,
         1500
       ],
-      "printableBadge": false,
+      "printableBadge": true,
       "photoSources": [
         0
       ]
@@ -85,7 +98,7 @@
         1080,
         1350
       ],
-      "printableBadge": false,
+      "printableBadge": true,
       "photoSources": [
         0
       ]
@@ -101,7 +114,7 @@
         },
         {
           "field": "body",
-          "fontSize": 50,
+          "fontSize": 58,
           "lines": 2
         }
       ],
@@ -126,7 +139,7 @@
         },
         {
           "field": "body",
-          "fontSize": 50,
+          "fontSize": 58,
           "lines": 2
         }
       ],
@@ -193,7 +206,7 @@
         1080,
         1350
       ],
-      "printableBadge": false,
+      "printableBadge": true,
       "photoSources": [
         0
       ]
@@ -204,7 +217,7 @@
       "text": [
         {
           "field": "title",
-          "fontSize": 66,
+          "fontSize": 62,
           "lines": 3
         }
       ],
@@ -229,7 +242,7 @@
         },
         {
           "field": "title",
-          "fontSize": 112,
+          "fontSize": 111,
           "lines": 2
         },
         {
@@ -305,5 +318,6 @@
         2
       ]
     }
-  ]
+  ],
+  "jobId": "bi-indoor-winter-activities-for-kids-1797498772987"
 }
