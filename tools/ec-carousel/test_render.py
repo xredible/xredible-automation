@@ -31,5 +31,10 @@ class LayoutRegression(unittest.TestCase):
         with self.assertRaises(r.ContentError):
             r.check_verse(*p['check'], '/nonexistent-no-fetch', False)
 
+    def test_closing_takeaway_drops_generic_cta(self):
+        self.assertEqual(r.takeaway('यह किसे भेजेंगे? सेव और शेयर करें। ‘खुशखबरी’ गीत YouTube पर।'), 'यह किसे भेजेंगे?')
+        self.assertEqual(r.takeaway("Jesus' light for you in one word? (e.g. hope) Save and share."), "Jesus' light for you in one word?")
+        self.assertEqual(r.takeaway('सेव और शेयर करें।'), '')
+
 if __name__ == '__main__':
     unittest.main()

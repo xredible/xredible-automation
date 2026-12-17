@@ -381,6 +381,97 @@ def bilingual_slide(p, B, seed, first=False, last=False):
     return im
 
 
+# ---------- closing slide (owner 17 Dec 2026: "make it look like a big brand") ----------
+# The last slide is always the brand end card: charcoal + gold (like the reel end cards), the stacked lockup, the post's
+# own takeaway line, one clear row of actions (save / send / follow) and the handle. Generic CTA sentences written in the
+# Slide Text ("सेव और शेयर करें", "… YouTube पर", "swipe") are dropped from the takeaway because the action row carries them,
+# and a carousel never ends by promoting some other video.
+CHAR = (28, 28, 28); CREAM = (245, 240, 227); LGOLD = (232, 200, 96); PLAT = (190, 190, 190)
+CTA_RE = re.compile(r'(सेव|शेयर|साझा|स्वाइप|फ़ॉलो|फॉलो|सब्सक्राइब|youtube|यूट्यूब|link in bio|bio|save|share|swipe|follow|subscribe|watch\b)', re.I)
+
+
+def sentences(text):
+    # split after । ? ! and after a full stop that ends a word of 3+ letters (keeps "e.g." and "Dr." intact)
+    return [s.strip() for s in re.split(r'(?<=[।?!])\s+|(?<=[^\W\d_]{3}\.)\s+', text or '') if s.strip()]
+
+
+def takeaway(text):
+    """Keep the sentences that say something; drop the generic call-to-action ones."""
+    keep = [s for s in sentences(text) if not CTA_RE.search(s)]
+    return ' '.join(keep).strip()
+
+
+def charcoal_bg():
+    im = Image.new('RGB', (W, H), CHAR)
+    vign = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(vign).ellipse((-W * .35, -H * .2, W * 1.35, H * 1.15), fill=255)
+    vign = vign.filter(ImageFilter.GaussianBlur(160))
+    im = Image.composite(im, Image.new('RGB', (W, H), (12, 12, 12)), vign)
+    glow = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((W * .12, -H * .18, W * .88, H * .42), fill=70)
+    glow = glow.filter(ImageFilter.GaussianBlur(150))
+    return Image.composite(Image.new('RGB', (W, H), (70, 58, 30)), im, glow)
+
+
+def icon(d, kind, cx, cy, r):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=GOLD, width=4)
+    s = r * .42; lw = 6
+    if kind == 'save':  # bookmark
+        x0, x1, y0, y1 = cx - s * .7, cx + s * .7, cy - s, cy + s
+        d.line([(x0, y1), (x0, y0), (x1, y0), (x1, y1), (cx, y1 - s * .7), (x0, y1)], fill=LGOLD, width=lw, joint='curve')
+    elif kind == 'send':  # paper plane
+        p = [(cx - s, cy - s * .15), (cx + s, cy - s * .9), (cx + s * .35, cy + s), (cx - s * .05, cy + s * .2)]
+        d.line(p + [p[0]], fill=LGOLD, width=lw, joint='curve'); d.line([p[3], p[1]], fill=LGOLD, width=lw - 2)
+    else:  # follow: person with a plus
+        d.ellipse((cx - s * .75, cy - s * 1.05, cx + s * .15, cy - s * .15), outline=LGOLD, width=lw)
+        d.arc((cx - s * 1.25, cy + s * .05, cx + s * .65, cy + s * 1.9), 200, 340, fill=LGOLD, width=lw)
+        px, py = cx + s * .8, cy - s * .2
+        d.line((px - s * .38, py, px + s * .38, py), fill=LGOLD, width=lw); d.line((px, py - s * .38, px, py + s * .38), fill=LGOLD, width=lw)
+
+
+def closing_slide(hi, en, B):
+    im = charcoal_bg()
+    lock = Image.open(os.path.join(HERE, 'assets', 'lockup-stacked.png')).convert('RGBA')
+    lock.thumbnail((440, 300), Image.Resampling.LANCZOS)
+    im.paste(lock, ((W - lock.width) // 2, 110), lock)
+    d = ImageDraw.Draw(im)
+    if not hi:
+        hi, en = 'परमेश्वर आपको आशीष दे।', 'God bless you.'
+    fh = fit(d, hi, B, [76, 68, 60, 54], 800, 900, 4)
+    fe = fit(d, en, B, [40, 36, 32], 600, 860, 3) if en else None
+    hl, hs = block(d, hi, fh, 900, 1.25)
+    el, es = block(d, en, fe, 860, 1.3) if en else ([], 0)
+    top, bottom = 110 + lock.height + 70, 880
+    total = len(hl) * hs + (60 + len(el) * es if en else 0)
+    if total > bottom - top:
+        raise ContentError('Closing line is too long for the end card (keep it to one or two short sentences).')
+    y = top + (bottom - top - total) // 2
+    y = ctext(d, y, hi, fh, CREAM, 900, 1.25)
+    if en:
+        d.line((W / 2 - 60, y + 22, W / 2 + 60, y + 22), fill=GOLD, width=4)
+        ctext(d, y + 52, en, fe, LGOLD, 860, 1.3)
+    # action row
+    acts = [('save', 'सेव करें', 'Save'), ('send', 'भेजें', 'Send'), ('follow', 'फ़ॉलो करें', 'Follow')]
+    cy, r = 1000, 58
+    for i, (k, h, e) in enumerate(acts):
+        cx = W / 2 + (i - 1) * 270
+        icon(d, k, cx, cy, r)
+        d.text((cx, cy + r + 40), h, font=B(36, 700), fill=CREAM, anchor='mm')
+        d.text((cx, cy + r + 82), e, font=B(28, 500), fill=PLAT, anchor='mm')
+    d.line((140, 1225, W - 140, 1225), fill=(70, 62, 40), width=2)
+    d.text((W / 2, 1268), '@ElevatingCHRIST', font=B(42, 800), fill=GOLD, anchor='mm')
+    d.text((W / 2, 1312), 'YouTube  ·  Instagram  ·  Facebook  ·  elevatingchrist.com', font=B(26, 500), fill=PLAT, anchor='mm')
+    return im
+
+
+def closing_text(raw, p):
+    """Hindi + English takeaway for the end card from the last Slide Text entry."""
+    if p.get('structured'):
+        return takeaway(p['hi']), takeaway(p['en'])
+    head, sub = heads(p['text'])
+    return takeaway(head), takeaway(sub)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--job', required=True); ap.add_argument('--out', required=True); ap.add_argument('--fonts', required=True)
@@ -403,8 +494,11 @@ def main():
         B = Fonts(a.fonts)
         seed = sum(map(ord, job.get('title', ''))) % 1000
         for i, (raw, p) in enumerate(zip(slides, parsed)):
-            if p.get('structured'):
-                im = bilingual_slide(p, B, seed + i, first=i == 0, last=i == len(slides)-1)
+            last = i == len(slides) - 1
+            if last and p['kind'] != 'verse':
+                im = closing_slide(*closing_text(raw, p), B)
+            elif p.get('structured'):
+                im = bilingual_slide(p, B, seed + i, first=i == 0, last=last)
             elif i == 0 and p['kind'] == 'text':
                 im = cover(raw, B, seed)
             elif p['kind'] == 'verse':
