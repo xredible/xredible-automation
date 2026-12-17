@@ -397,8 +397,11 @@ def sentences(text):
 
 def takeaway(text):
     """Keep the sentences that say something; drop the generic call-to-action ones."""
-    keep = [s for s in sentences(text) if not CTA_RE.search(s)]
-    return ' '.join(keep).strip()
+    text = re.sub(r'\s*[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*', '। ', text or '')  # emoji end a thought; Baloo has no emoji glyphs
+    keep = [s for s in sentences(text) if not CTA_RE.search(s) and re.search(r'\w', s)]
+    out = ' '.join(keep).strip()
+    # a danda added after a quote, ? or ! (where an emoji stood) is dropped again
+    return re.sub(r'([?!”"’])\s*।$', r'\1', out)
 
 
 def charcoal_bg():
