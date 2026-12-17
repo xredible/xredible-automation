@@ -1,0 +1,753 @@
+{
+  "key": "trailer-4-remake",
+  "source": "t3cSAljxU3k",
+  "source_sha256": "d80fe06e2d1fa7c712fc5819054ffe4a09835ef08845f3c66d41cb28a42fb191",
+  "duration": 32.3,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "out_in": 0,
+      "out_out": 2.4,
+      "video_src_in": 235.28,
+      "audio_src_in": 142.8,
+      "kind": "broll",
+      "center_x": 900,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Keyboard hands only; inspected at 10fps, ends before mouth enters",
+      "reviewed_mouth_free": true,
+      "video_src_out": 237.68,
+      "audio_src_out": 145.2
+    },
+    {
+      "out_in": 2.4,
+      "out_out": 4.6,
+      "video_src_in": 145.2,
+      "audio_src_in": 145.2,
+      "kind": "sync",
+      "center_x": 1280,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Brother CM and female lead",
+      "center_keyframes": [
+        [
+          0,
+          1050
+        ],
+        [
+          0.12,
+          1050
+        ],
+        [
+          0.16,
+          1280
+        ],
+        [
+          2.2,
+          1280
+        ]
+      ],
+      "video_src_out": 147.4,
+      "audio_src_out": 147.4
+    },
+    {
+      "out_in": 4.6,
+      "out_out": 6.8,
+      "video_src_in": 147.4,
+      "audio_src_in": 147.4,
+      "kind": "sync",
+      "center_x": 1310,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Brother CM close-up",
+      "video_src_out": 149.6,
+      "audio_src_out": 149.6
+    },
+    {
+      "out_in": 6.8,
+      "out_out": 8.4,
+      "video_src_in": 149.6,
+      "audio_src_in": 149.6,
+      "kind": "sync",
+      "center_x": 1250,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "keyboardist close-up",
+      "center_keyframes": [
+        [
+          0,
+          1310
+        ],
+        [
+          0.04,
+          1000
+        ],
+        [
+          0.45,
+          1080
+        ],
+        [
+          0.9,
+          1210
+        ],
+        [
+          1.4,
+          1300
+        ],
+        [
+          1.6,
+          1380
+        ]
+      ],
+      "video_src_out": 151.2,
+      "audio_src_out": 151.2
+    },
+    {
+      "out_in": 8.4,
+      "out_out": 11.0,
+      "video_src_in": 151.2,
+      "audio_src_in": 151.2,
+      "kind": "sync",
+      "center_x": 1380,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Brother CM and female lead",
+      "video_src_out": 153.8,
+      "audio_src_out": 153.8
+    },
+    {
+      "out_in": 11.0,
+      "out_out": 13.4,
+      "video_src_in": 153.8,
+      "audio_src_in": 153.8,
+      "kind": "sync",
+      "center_x": 950,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "drummer and singers",
+      "video_src_out": 156.2,
+      "audio_src_out": 156.2
+    },
+    {
+      "out_in": 13.4,
+      "out_out": 15.2,
+      "video_src_in": 156.2,
+      "audio_src_in": 156.2,
+      "kind": "sync",
+      "center_x": 900,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "guitarist singing",
+      "video_src_out": 158.0,
+      "audio_src_out": 158.0
+    },
+    {
+      "out_in": 15.2,
+      "out_out": 17.8,
+      "video_src_in": 158.0,
+      "audio_src_in": 158.0,
+      "kind": "sync",
+      "center_x": 1250,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "keyboardist singing",
+      "center_keyframes": [
+        [
+          0,
+          900
+        ],
+        [
+          0.06,
+          900
+        ],
+        [
+          0.1,
+          1180
+        ],
+        [
+          0.5,
+          1080
+        ],
+        [
+          1.0,
+          1160
+        ],
+        [
+          1.5,
+          1090
+        ],
+        [
+          2.0,
+          1000
+        ],
+        [
+          2.45,
+          980
+        ],
+        [
+          2.52,
+          1100
+        ],
+        [
+          2.6,
+          1100
+        ]
+      ],
+      "video_src_out": 160.6,
+      "audio_src_out": 160.6
+    },
+    {
+      "out_in": 17.8,
+      "out_out": 19.6,
+      "video_src_in": 160.6,
+      "audio_src_in": 160.6,
+      "kind": "sync",
+      "center_x": 1100,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "whole ensemble",
+      "video_src_out": 162.4,
+      "audio_src_out": 162.4
+    },
+    {
+      "out_in": 19.6,
+      "out_out": 20.4,
+      "video_src_in": 86.4,
+      "audio_src_in": 86.4,
+      "kind": "sync",
+      "center_x": 880,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "drummer and singers",
+      "video_src_out": 87.2,
+      "audio_src_out": 87.2
+    },
+    {
+      "out_in": 20.4,
+      "out_out": 22.4,
+      "video_src_in": 87.2,
+      "audio_src_in": 87.2,
+      "kind": "sync",
+      "center_x": 1400,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Brother CM and female lead",
+      "video_src_out": 89.2,
+      "audio_src_out": 89.2
+    },
+    {
+      "out_in": 22.4,
+      "out_out": 24.4,
+      "video_src_in": 89.2,
+      "audio_src_in": 89.2,
+      "kind": "sync",
+      "center_x": 900,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "guitarist singing",
+      "video_src_out": 91.2,
+      "audio_src_out": 91.2
+    },
+    {
+      "out_in": 24.4,
+      "out_out": 26.2,
+      "video_src_in": 91.2,
+      "audio_src_in": 91.2,
+      "kind": "sync",
+      "center_x": 1440,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "women singing",
+      "video_src_out": 93.0,
+      "audio_src_out": 93.0
+    },
+    {
+      "out_in": 26.2,
+      "out_out": 28.8,
+      "video_src_in": 93.0,
+      "audio_src_in": 93.0,
+      "kind": "sync",
+      "center_x": 1320,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Brother CM close-up",
+      "video_src_out": 95.6,
+      "audio_src_out": 95.6
+    },
+    {
+      "out_in": 28.8,
+      "out_out": 30.8,
+      "video_src_in": 226.08,
+      "audio_src_in": 8.4,
+      "kind": "broll",
+      "center_x": 960,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Guitar hands only; original mouth-free shot",
+      "reviewed_mouth_free": true,
+      "video_src_out": 228.08,
+      "audio_src_out": 10.4
+    },
+    {
+      "out_in": 30.8,
+      "out_out": 32.3,
+      "video_src_in": 126.2,
+      "audio_src_in": 10.4,
+      "kind": "broll",
+      "center_x": 900,
+      "crop_y": 104,
+      "crop_height": 874,
+      "push_in": 0.025,
+      "description": "Drum hands only; crop x350 y510 w1000 h260 excludes all faces",
+      "reviewed_mouth_free": true,
+      "mode": "instrument-strip",
+      "video_src_out": 127.7,
+      "audio_src_out": 11.9
+    }
+  ],
+  "cards": [
+    {
+      "out_in": 0,
+      "out_out": 2.4,
+      "kind": "narration",
+      "hi": "आज की रात एक उद्धारकर्ता जन्मा है",
+      "en": "Tonight a Saviour is born"
+    },
+    {
+      "out_in": 2.4,
+      "out_out": 4.6,
+      "kind": "lyric",
+      "hi": "आज स्वर्ग है खुला",
+      "en": "Heaven is open today",
+      "source_in": 145.2,
+      "source_out": 147.4
+    },
+    {
+      "out_in": 4.6,
+      "out_out": 6.8,
+      "kind": "lyric",
+      "hi": "धरती है मगन",
+      "en": "The earth rejoices",
+      "source_in": 147.4,
+      "source_out": 149.6
+    },
+    {
+      "out_in": 6.8,
+      "out_out": 9.8,
+      "kind": "lyric",
+      "hi": "स्वर्ग के शहज़ादे का",
+      "en": "The Prince of Heaven",
+      "source_in": 149.6,
+      "source_out": 152.6
+    },
+    {
+      "out_in": 9.8,
+      "out_out": 11.0,
+      "kind": "lyric",
+      "hi": "है आगमन",
+      "en": "Has come",
+      "source_in": 152.6,
+      "source_out": 153.8
+    },
+    {
+      "out_in": 11.0,
+      "out_out": 13.4,
+      "kind": "lyric",
+      "hi": "आज स्वर्ग है खुला",
+      "en": "Heaven is open today",
+      "source_in": 153.8,
+      "source_out": 156.2
+    },
+    {
+      "out_in": 13.4,
+      "out_out": 15.4,
+      "kind": "lyric",
+      "hi": "धरती है मगन",
+      "en": "The earth rejoices",
+      "source_in": 156.2,
+      "source_out": 158.2
+    },
+    {
+      "out_in": 15.4,
+      "out_out": 18.2,
+      "kind": "lyric",
+      "hi": "स्वर्ग के शहज़ादे का",
+      "en": "The Prince of Heaven",
+      "source_in": 158.2,
+      "source_out": 161.0
+    },
+    {
+      "out_in": 18.2,
+      "out_out": 19.6,
+      "kind": "lyric",
+      "hi": "है आगमन",
+      "en": "Has come",
+      "source_in": 161.0,
+      "source_out": 162.4
+    },
+    {
+      "out_in": 19.6,
+      "out_out": 22.4,
+      "kind": "lyric",
+      "hi": "जग को बचाने",
+      "en": "To save the world",
+      "source_in": 86.4,
+      "source_out": 89.2
+    },
+    {
+      "out_in": 22.4,
+      "out_out": 24.4,
+      "kind": "lyric",
+      "hi": "मुक्ति दिलाने",
+      "en": "To bring salvation",
+      "source_in": 89.2,
+      "source_out": 91.2
+    },
+    {
+      "out_in": 24.4,
+      "out_out": 26.2,
+      "kind": "lyric",
+      "hi": "यीशु मसीहा",
+      "en": "Jesus the Messiah",
+      "source_in": 91.2,
+      "source_out": 93.0
+    },
+    {
+      "out_in": 26.2,
+      "out_out": 28.8,
+      "kind": "lyric",
+      "hi": "आया है!",
+      "en": "Has come!",
+      "source_in": 93.0,
+      "source_out": 95.6
+    },
+    {
+      "out_in": 28.8,
+      "out_out": 32.3,
+      "kind": "end",
+      "hi": "क्रिसमस की हार्दिक शुभकामनाएँ",
+      "en": "Merry Christmas to you and your family"
+    }
+  ],
+  "audio_sections": [
+    {
+      "out_in": 0,
+      "out_out": 19.6,
+      "src_in": 142.8
+    },
+    {
+      "out_in": 19.6,
+      "out_out": 28.8,
+      "src_in": 86.4
+    },
+    {
+      "out_in": 28.8,
+      "out_out": 32.3,
+      "src_in": 8.4
+    }
+  ],
+  "excluded_ranges": [
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 34.1,
+      "out": 36.7
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 128.2,
+      "out": 130.0
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 134.6,
+      "out": 136.8
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 137.0,
+      "out": 138.6
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 228.4,
+      "out": 230.567
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 51.367,
+      "out": 55.6
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 55.6,
+      "out": 58.0
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 58.0,
+      "out": 60.033
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 60.033,
+      "out": 62.0
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 62.0,
+      "out": 64.733
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 64.733,
+      "out": 67.267
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 67.267,
+      "out": 68.833
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 219.8,
+      "out": 221.8
+    },
+    {
+      "owner": "Trailer 1 reserved-ranges.json",
+      "in": 36.7,
+      "out": 38.2
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 41.0,
+      "out": 43.0
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 34.1,
+      "out": 36.1
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 128.2,
+      "out": 130.0
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 46.8,
+      "out": 48.13333333333333
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 48.13333333333333,
+      "out": 49.43333333333333
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 49.43333333333334,
+      "out": 51.366666666666674
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 51.36666666666667,
+      "out": 55.6
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 55.6,
+      "out": 57.99999999999999
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 58.0,
+      "out": 60.03333333333333
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 60.03333333333333,
+      "out": 62.0
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 62.0,
+      "out": 64.73333333333333
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 64.73333333333333,
+      "out": 67.26666666666667
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 67.26666666666667,
+      "out": 68.83333333333333
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 219.8,
+      "out": 221.8
+    },
+    {
+      "owner": "Trailer 1 final1-v3",
+      "in": 36.7,
+      "out": 38.2
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 39,
+      "out": 41.8
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 44,
+      "out": 44.2
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 132,
+      "out": 134.8
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 140,
+      "out": 142.79999999999998
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 176,
+      "out": 178.8
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 220,
+      "out": 220.6
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 198.7,
+      "out": 211.7
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 256,
+      "out": 260.0
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 268,
+      "out": 272.0
+    },
+    {
+      "owner": "Trailer 2 reconstructed video",
+      "in": 39,
+      "out": 42.0
+    },
+    {
+      "owner": "Trailer 2 soundtrack",
+      "in": 186.7,
+      "out": 224.7
+    }
+  ],
+  "trailer2_reconstruction": [
+    [
+      0.0,
+      2.8,
+      39
+    ],
+    [
+      2.8,
+      3.0,
+      44
+    ],
+    [
+      3.0,
+      5.8,
+      132
+    ],
+    [
+      5.8,
+      8.6,
+      140
+    ],
+    [
+      8.6,
+      11.399999999999999,
+      176
+    ],
+    [
+      11.399999999999999,
+      12.0,
+      220
+    ],
+    [
+      12.0,
+      25.0,
+      198.7
+    ],
+    [
+      25.0,
+      29.0,
+      256
+    ],
+    [
+      29.0,
+      33.0,
+      268
+    ],
+    [
+      33.0,
+      35.0,
+      354
+    ],
+    [
+      35.0,
+      38.0,
+      39
+    ]
+  ],
+  "mouth_free_approvals": [
+    {
+      "src_in": 235.28,
+      "src_out": 237.68,
+      "mode": "portrait",
+      "basis": "10fps source contact review; stop before mouth enters"
+    },
+    {
+      "src_in": 226.08,
+      "src_out": 228.08,
+      "mode": "portrait",
+      "basis": "Whole-source log instrument94 and selected-frame review"
+    },
+    {
+      "src_in": 126.2,
+      "src_out": 127.7,
+      "mode": "instrument-strip",
+      "crop": [
+        350,
+        510,
+        1000,
+        260
+      ],
+      "basis": "4fps cropped-strip review; all faces excluded"
+    }
+  ],
+  "review_gate": "Owner review pending; not approved for publication.",
+  "lyric_timing_basis": "Source burned-in lyric animation inspected at4fps; no independent listening review claimed."
+}

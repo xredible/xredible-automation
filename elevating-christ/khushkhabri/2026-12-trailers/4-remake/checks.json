@@ -1,0 +1,259 @@
+{
+  "passed": true,
+  "duration": 32.3,
+  "frames": 969,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "sample_aspect_ratio": "1:1",
+  "display_aspect_ratio": "9:16",
+  "integrated_lufs": -14.05,
+  "true_peak_dbtp": -1.61,
+  "black_intervals": 0,
+  "full_decode_passed": true,
+  "sync_shots": 13,
+  "all_measured_audio_lags_zero_ms": true,
+  "exported_audio_alignment": [
+    {
+      "shot": 1,
+      "output_seconds": 2.9,
+      "source_seconds": 145.7,
+      "lag_ms": 0.0,
+      "correlation": 0.9983199459308555
+    },
+    {
+      "shot": 2,
+      "output_seconds": 5.1,
+      "source_seconds": 147.9,
+      "lag_ms": 0.0,
+      "correlation": 0.9991756637403438
+    },
+    {
+      "shot": 3,
+      "output_seconds": 7.0,
+      "source_seconds": 149.79999999999998,
+      "lag_ms": 0.0,
+      "correlation": 0.9992443596403083
+    },
+    {
+      "shot": 4,
+      "output_seconds": 9.1,
+      "source_seconds": 151.89999999999998,
+      "lag_ms": 0.0,
+      "correlation": 0.999323026361726
+    },
+    {
+      "shot": 5,
+      "output_seconds": 11.6,
+      "source_seconds": 154.4,
+      "lag_ms": 0.0,
+      "correlation": 0.9982792990164175
+    },
+    {
+      "shot": 6,
+      "output_seconds": 13.700000000000001,
+      "source_seconds": 156.5,
+      "lag_ms": 0.0,
+      "correlation": 0.9987453495005505
+    },
+    {
+      "shot": 7,
+      "output_seconds": 15.899999999999999,
+      "source_seconds": 158.7,
+      "lag_ms": 0.0,
+      "correlation": 0.9984982982430275
+    },
+    {
+      "shot": 8,
+      "output_seconds": 18.1,
+      "source_seconds": 160.9,
+      "lag_ms": 0.0,
+      "correlation": 0.9983126229361908
+    },
+    {
+      "shot": 9,
+      "output_seconds": 19.68,
+      "source_seconds": 86.48,
+      "lag_ms": 0.0,
+      "correlation": 0.9980452259440368
+    },
+    {
+      "shot": 10,
+      "output_seconds": 20.799999999999997,
+      "source_seconds": 87.60000000000001,
+      "lag_ms": 0.0,
+      "correlation": 0.9975439563547566
+    },
+    {
+      "shot": 11,
+      "output_seconds": 22.799999999999997,
+      "source_seconds": 89.60000000000001,
+      "lag_ms": 0.0,
+      "correlation": 0.9981433494182324
+    },
+    {
+      "shot": 12,
+      "output_seconds": 24.7,
+      "source_seconds": 91.5,
+      "lag_ms": 0.0,
+      "correlation": 0.9982538702577306
+    },
+    {
+      "shot": 13,
+      "output_seconds": 26.9,
+      "source_seconds": 93.7,
+      "lag_ms": 0.0,
+      "correlation": 0.9978176346329084
+    }
+  ],
+  "exported_picture_original_source_comparisons": [
+    {
+      "shot": 1,
+      "output_seconds": 3.5,
+      "source_seconds": 146.29999999999998,
+      "source_quantization_seconds": -0.04,
+      "rmse": 1.6757885217666626,
+      "mean_absolute_error": 0.9335242509841919
+    },
+    {
+      "shot": 2,
+      "output_seconds": 5.699999999999999,
+      "source_seconds": 148.5,
+      "source_quantization_seconds": -0.04,
+      "rmse": 2.0908968448638916,
+      "mean_absolute_error": 1.4143368005752563
+    },
+    {
+      "shot": 3,
+      "output_seconds": 7.6,
+      "source_seconds": 150.4,
+      "source_quantization_seconds": 0,
+      "rmse": 1.9048396348953247,
+      "mean_absolute_error": 1.1584385633468628
+    },
+    {
+      "shot": 4,
+      "output_seconds": 9.700000000000001,
+      "source_seconds": 152.5,
+      "source_quantization_seconds": -0.04,
+      "rmse": 1.9237381219863892,
+      "mean_absolute_error": 1.1913901567459106
+    },
+    {
+      "shot": 5,
+      "output_seconds": 12.2,
+      "source_seconds": 155.0,
+      "source_quantization_seconds": 0,
+      "rmse": 4.106256484985352,
+      "mean_absolute_error": 2.766970157623291
+    },
+    {
+      "shot": 6,
+      "output_seconds": 14.3,
+      "source_seconds": 157.1,
+      "source_quantization_seconds": -0.04,
+      "rmse": 2.8577218055725098,
+      "mean_absolute_error": 1.9629710912704468
+    },
+    {
+      "shot": 7,
+      "output_seconds": 16.5,
+      "source_seconds": 159.3,
+      "source_quantization_seconds": 0,
+      "rmse": 9.7780122756958,
+      "mean_absolute_error": 4.3907341957092285
+    },
+    {
+      "shot": 8,
+      "output_seconds": 18.7,
+      "source_seconds": 161.5,
+      "source_quantization_seconds": -0.04,
+      "rmse": 2.846208095550537,
+      "mean_absolute_error": 1.9254136085510254
+    },
+    {
+      "shot": 9,
+      "output_seconds": 20.0,
+      "source_seconds": 86.80000000000001,
+      "source_quantization_seconds": 0,
+      "rmse": 2.1836788654327393,
+      "mean_absolute_error": 1.4804551601409912
+    },
+    {
+      "shot": 10,
+      "output_seconds": 21.4,
+      "source_seconds": 88.2,
+      "source_quantization_seconds": 0,
+      "rmse": 2.1307690143585205,
+      "mean_absolute_error": 1.3223201036453247
+    },
+    {
+      "shot": 11,
+      "output_seconds": 23.4,
+      "source_seconds": 90.2,
+      "source_quantization_seconds": 0,
+      "rmse": 2.6976094245910645,
+      "mean_absolute_error": 1.8875526189804077
+    },
+    {
+      "shot": 12,
+      "output_seconds": 25.299999999999997,
+      "source_seconds": 92.10000000000001,
+      "source_quantization_seconds": -0.04,
+      "rmse": 1.8640938997268677,
+      "mean_absolute_error": 1.1590749025344849
+    },
+    {
+      "shot": 13,
+      "output_seconds": 27.5,
+      "source_seconds": 94.3,
+      "source_quantization_seconds": -0.04,
+      "rmse": 1.9988677501678467,
+      "mean_absolute_error": 1.3539549112319946
+    }
+  ],
+  "negative_regressions": [
+    "mismatched singer picture/audio",
+    "repeated source range",
+    "reserved earlier-trailer range",
+    "narration over a singer",
+    "unreviewed full-frame drummer face"
+  ],
+  "reused_source_ranges": 0,
+  "earlier_trailer_overlaps": 0,
+  "loops": 0,
+  "slow_motion": 0,
+  "reversed_shots": 0,
+  "mouth_free_approvals": [
+    {
+      "src_in": 235.28,
+      "src_out": 237.68,
+      "mode": "portrait",
+      "basis": "10fps source contact review; stop before mouth enters"
+    },
+    {
+      "src_in": 226.08,
+      "src_out": 228.08,
+      "mode": "portrait",
+      "basis": "Whole-source log instrument94 and selected-frame review"
+    },
+    {
+      "src_in": 126.2,
+      "src_out": 127.7,
+      "mode": "instrument-strip",
+      "crop": [
+        350,
+        510,
+        1000,
+        260
+      ],
+      "basis": "4fps cropped-strip review; all faces excluded"
+    }
+  ],
+  "review_audio_packets_identical": true,
+  "hindi_glyphs_passed": true,
+  "lyric_timing_basis": "Source burned-in lyric animation inspected at4fps; no independent listening review claimed.",
+  "owner_approval_pending": true,
+  "source_sha256": "d80fe06e2d1fa7c712fc5819054ffe4a09835ef08845f3c66d41cb28a42fb191",
+  "output_sha256": "6e30d271f6180a7c92cdb6cb4b402ca614cfda71e780699ac7515e42c06e487c"
+}
