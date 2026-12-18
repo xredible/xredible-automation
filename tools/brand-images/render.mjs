@@ -15,6 +15,7 @@ export function validate(job, options={}) {
  if((String(job.eyebrow||'').toLowerCase().match(/[a-z]+/g)||[]).some(word=>titleWords.has(word)))fail('Eyebrow must not repeat title words');
  if(!options.pinOnly && job.title.trim().split(/\s+/).length>8) fail('Headline must have at most 8 words; supply an editorial short title');
  if(!/^[A-Z0-9]{2,24}$/.test(job.keyword)) fail('Invalid keyword');
+ if(job.ctaMode!==undefined&&!['comment','bio'].includes(job.ctaMode)) fail('Invalid ctaMode');
  if(job.highlight && !job.title.includes(job.highlight)) fail('Highlight must occur in title');
  if(job.printableUrl && !/^https:\/\/nestoodle\.com\/.+\.pdf(?:\?.*)?$/.test(job.printableUrl)) fail('Printable must be a verified Nestoodle PDF');
  if(job.printableUrl && job.printableVerified!==true) fail('Verify printable exists and belongs to this post');
@@ -104,7 +105,7 @@ export async function render(jobPath,outDir,options={}) {
   if(template==='pin'&&options.pinEditorial){await page.evaluate(()=>{document.querySelector('.hero').style.height='820px';document.querySelector('.panel').style.top='850px';const title=document.querySelector('h1');title.style.fontSize='84px';title.style.maxHeight='300px';const benefit=document.querySelector('[data-field=benefit]');benefit.dataset.fit='';benefit.dataset.lines='3';benefit.dataset.max='36';});}
   const step=template==='ig-step'?job.steps[index]:undefined;
   await page.evaluate(async ({job,photos,logo,step,index,template,name})=>{
-   const fields={...job,title:step?.title??job.title,body:step?.body,number:String((index??0)+1).padStart(2,'0'),navigation:name==='facebook'?'Read the guide at nestoodle.com':'Swipe →',cta:job.printableUrl?'for the full guide + free printable':'for the full guide'};
+   const fields={...job,title:step?.title??job.title,body:step?.body,number:String((index??0)+1).padStart(2,'0'),navigation:name==='facebook'?'Read the guide at nestoodle.com':'Swipe →',cta:job.printableUrl?'for the full guide + free printable':'for the full guide',lead:job.ctaMode==='comment'?'Comment':'Tap the',ctaWord:job.ctaMode==='comment'?job.keyword:'LINK IN BIO'};
    document.querySelectorAll('[data-field]').forEach(el=>{
     const key=el.dataset.field;el.textContent=fields[key]??'';
     if(key==='title'&&job.highlight&&!step&&fields.title.includes(job.highlight)){
