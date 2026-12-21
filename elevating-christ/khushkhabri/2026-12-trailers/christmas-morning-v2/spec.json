@@ -64,5 +64,10 @@
  "id": "xmas-morning",
  "music": "elevating-christ/music/khushkhabri-instrumental.m4a",
  "music_start": 51,
- "music_db": 6
+ "music_db": 6,
+ "song_bed": {
+  "file": "elevating-christ/music/work/khushkhabri-karaoke.mp3",
+  "offset": 0.073,
+  "db": -1
+ }
 }
