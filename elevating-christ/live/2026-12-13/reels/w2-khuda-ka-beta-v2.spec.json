@@ -1,0 +1,34 @@
+{
+ "src": "w2-khuda-ka-beta.mp4",
+ "crop": [
+  129,
+  145,
+  1662,
+  935
+ ],
+ "segments": [
+  [
+   14.0,
+   75.0
+  ]
+ ],
+ "hook": [
+  "मैं खुदा का बेटा हूं",
+  "रविवार आराधना से"
+ ],
+ "captions": [],
+ "lyric": [
+  "विशेष गीत • रविवार आराधना",
+  "अब मैं खौफ का गुलाम नहीं",
+  "मैं खुदा का बेटा हूं"
+ ],
+ "cover": [
+  "मैं खुदा का बेटा हूं",
+  "अब मैं खौफ का गुलाम नहीं"
+ ],
+ "cover_t": 30.0,
+ "id": "w2-khuda-ka-beta",
+ "music": "elevating-christ/music/khushkhabri-instrumental.m4a",
+ "music_start": 51,
+ "music_db": 6
+}
