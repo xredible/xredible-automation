@@ -9,6 +9,7 @@ Setup (once):
   5. Right-click the scene "EC PROJECTOR" > Fullscreen Projector (Scene) > the projector screen.
 During the programme:
   Page Down = next cue, Page Up = previous cue, Home = standby slide, End = black, Insert = replay cue.
+  Delete = alarm clock sound, F9 = phone alarm sound (play over the current picture).
   (A presentation clicker sends Page Down / Page Up, so it works too. Change keys in Settings > Hotkeys.)
 ]]
 
@@ -40,6 +41,12 @@ local CUES = {
   {"K1", "K1.mp4", "Sisters' song - Charwahe Naache Jhoom Ke (karaoke, 5:10)"},
 }
 
+-- sound effects: play on top of whatever is showing, never change the picture
+local SFX = {
+  {"ALARM", "ALARM-clock.m4a", "Alarm clock ringing (8s)", "OBS_KEY_DELETE"},
+  {"PHONE", "ALARM-phone.m4a", "Phone alarm beeping (8s)", "OBS_KEY_F9"},
+}
+
 -- order that Page Down walks through (the "b" takes are only reached with "Jump to cue")
 local SEQ = {"STANDBY","P1","P2","P3","P4","P5","P6","P7","P8","STANDBY",
              "S1","S2","S3","S4","S5","S6","S7","STANDBY",
@@ -50,6 +57,8 @@ local my_settings = nil
 local hotkeys = {}
 
 local function src_name(id) return "EC cue " .. id end
+local function sfx_name(id) return "EC sfx " .. id end
+local function is_sfx(name) return name:sub(1, 7) == "EC sfx " end
 
 local function label_of(id)
   for _, c in ipairs(CUES) do if c[1] == id then return c[3] end end
@@ -130,6 +139,22 @@ local function build()
     obs.obs_source_release(s)
     obs.obs_data_release(settings)
   end
+  for _, x in ipairs(SFX) do
+    local settings = obs.obs_data_create()
+    obs.obs_data_set_bool(settings, "is_local_file", true)
+    obs.obs_data_set_string(settings, "local_file", folder .. x[2])
+    obs.obs_data_set_bool(settings, "looping", false)
+    obs.obs_data_set_bool(settings, "restart_on_activate", true)
+    obs.obs_data_set_bool(settings, "close_when_inactive", false)
+    local s = obs.obs_get_source_by_name(sfx_name(x[1]))
+    if s ~= nil then obs.obs_source_update(s, settings)
+    else s = obs.obs_source_create("ffmpeg_source", sfx_name(x[1]), settings, nil) end
+    obs.obs_source_set_monitoring_type(s, obs.OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT)
+    local item = obs.obs_scene_add(scene, s)
+    obs.obs_sceneitem_set_visible(item, false)
+    obs.obs_source_release(s)
+    obs.obs_data_release(settings)
+  end
   pos = 1
   obs.script_log(obs.LOG_INFO, "Built " .. PROJ .. " with " .. #CUES .. " cues from " .. folder)
   return true
@@ -167,7 +192,8 @@ local function show(id)
   if items == nil then return end
   for _, it in ipairs(items) do
     local s = obs.obs_sceneitem_get_source(it)
-    if obs.obs_source_get_name(s) ~= target then obs.obs_sceneitem_set_visible(it, false) end
+    local n = obs.obs_source_get_name(s)
+    if n ~= target and not is_sfx(n) then obs.obs_sceneitem_set_visible(it, false) end
   end
   for _, it in ipairs(items) do
     local s = obs.obs_sceneitem_get_source(it)
@@ -178,6 +204,41 @@ local function show(id)
   end
   obs.sceneitem_list_release(items)
   obs.script_log(obs.LOG_INFO, "CUE > " .. id .. "  " .. label_of(id))
+end
+
+local sfx_off = {}
+
+local function fire(id)
+  local scene = proj_scene()
+  if scene == nil then obs.script_log(obs.LOG_WARNING, "Build the projector scene first") return end
+  local target = sfx_name(id)
+  local items = obs.obs_scene_enum_items(scene)
+  if items == nil then return end
+  for _, it in ipairs(items) do
+    local s = obs.obs_sceneitem_get_source(it)
+    if obs.obs_source_get_name(s) == target then
+      obs.obs_sceneitem_set_visible(it, false)
+      obs.obs_sceneitem_set_visible(it, true)
+      obs.obs_source_media_restart(s)
+    end
+  end
+  obs.sceneitem_list_release(items)
+  obs.script_log(obs.LOG_INFO, "SFX > " .. id)
+  -- hide it again after it has finished, so it is ready for the next press
+  if sfx_off[id] then obs.timer_remove(sfx_off[id]) end
+  sfx_off[id] = function()
+    obs.remove_current_callback()
+    sfx_off[id] = nil
+    local sc = proj_scene()
+    if sc == nil then return end
+    local its = obs.obs_scene_enum_items(sc)
+    if its == nil then return end
+    for _, it in ipairs(its) do
+      if obs.obs_source_get_name(obs.obs_sceneitem_get_source(it)) == target then obs.obs_sceneitem_set_visible(it, false) end
+    end
+    obs.sceneitem_list_release(its)
+  end
+  obs.timer_add(sfx_off[id], 9500)
 end
 
 local function go_pos(p)
@@ -203,7 +264,7 @@ end
 function script_description()
   return "<b>Elevating CHRIST - Christmas 2026 projector cues</b><br>" ..
     "1) Build the scene, 2) put it behind every scene, 3) right-click EC PROJECTOR &gt; Fullscreen Projector.<br>" ..
-    "PgDn next, PgUp previous, Home standby, End black, Insert replay."
+    "PgDn next, PgUp previous, Home standby, End black, Insert replay, Delete alarm clock, F9 phone alarm."
 end
 
 function script_properties()
@@ -213,6 +274,8 @@ function script_properties()
   obs.obs_properties_add_button(p, "b_next", "NEXT cue  (Page Down)", function() next_cue() return true end)
   obs.obs_properties_add_button(p, "b_prev", "Previous cue  (Page Up)", function() prev_cue() return true end)
   obs.obs_properties_add_button(p, "b_standby", "Standby slide  (Home)", function() jump("STANDBY") return true end)
+  obs.obs_properties_add_button(p, "b_alarm", "ALARM clock sound  (Delete)", function() fire("ALARM") return true end)
+  obs.obs_properties_add_button(p, "b_phone", "Phone alarm sound  (F9)", function() fire("PHONE") return true end)
   local l = obs.obs_properties_add_list(p, "goto", "Jump to cue", obs.OBS_COMBO_TYPE_LIST, obs.OBS_COMBO_FORMAT_STRING)
   for _, c in ipairs(CUES) do obs.obs_property_list_add_string(l, c[1] .. "  " .. c[3], c[1]) end
   obs.obs_properties_add_button(p, "b_goto", "Play the cue chosen above", function()
@@ -230,6 +293,8 @@ local HK = {
   {"standby", "EC Show: Standby slide", "OBS_KEY_HOME",     function() jump("STANDBY") end},
   {"black",   "EC Show: Black screen",  "OBS_KEY_END",      function() show("BLACK") end},
   {"replay",  "EC Show: Replay cue",    "OBS_KEY_INSERT",   replay},
+  {"alarm",   "EC Show: Alarm clock sound", "OBS_KEY_DELETE", function() fire("ALARM") end},
+  {"phone",   "EC Show: Phone alarm sound", "OBS_KEY_F9",     function() fire("PHONE") end},
 }
 
 function script_load(settings)

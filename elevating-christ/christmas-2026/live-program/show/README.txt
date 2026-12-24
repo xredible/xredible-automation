@@ -17,6 +17,8 @@ KEYS (work even when OBS is not the active window; a presentation clicker works 
   Page Down = NEXT cue        Page Up = previous cue
   Home      = standby slide   End     = black screen
   Insert    = replay the current cue
+  Delete    = ALARM CLOCK sound (Pinky sister's skit)   F9 = phone alarm sound
+              (alarms play over whatever is on the projector; the picture does not change)
   Change them in Settings > Hotkeys (search "EC Show").
   The script panel also has buttons and a "Jump to cue" list.
 
