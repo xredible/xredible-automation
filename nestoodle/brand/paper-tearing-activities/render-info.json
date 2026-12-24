@@ -5,30 +5,43 @@
   "approval": "template approved 2026-11-10; new article/social content remains subject to owner review",
   "photos": [
     {
-      "alt": "Torn-paper flowers and green paper grass arranged on a sage tray",
-      "review": {
-        "approved": true,
-        "faceFree": true,
-        "reviewer": "NST-BI Gemini visual check 2026-11-10T12:30:20.907Z"
-      }
-    },
-    {
       "alt": "Wide torn charcoal paper strips forming a road beside a plain wooden toy car",
       "review": {
         "approved": true,
+        "score": 10,
         "faceFree": true,
-        "reviewer": "NST-BI Gemini visual check 2026-11-10T12:30:20.907Z"
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
       }
     },
     {
       "alt": "Overlapping torn coral, blue and yellow paper shapes glued onto white cardstock",
       "review": {
         "approved": true,
+        "score": 10,
         "faceFree": true,
-        "reviewer": "NST-BI Gemini visual check 2026-11-10T12:30:20.907Z"
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
+      }
+    },
+    {
+      "alt": "Three wooden bowls containing large torn red, blue and yellow paper pieces",
+      "review": {
+        "approved": true,
+        "score": 10,
+        "faceFree": true,
+        "problems": [],
+        "reviewer": "Codex visual and native10; curated programme15Nov2026"
       }
     }
   ],
+  "website": {
+    "featured": "featured-collage.webp",
+    "quality": 82,
+    "width": 1200,
+    "height": 800,
+    "encoder": "Chromium canvas image/webp quality0.82"
+  },
   "outputs": [
     {
       "file": "pin.jpg",
@@ -41,8 +54,8 @@
         },
         {
           "field": "title",
-          "fontSize": 91,
-          "lines": 3
+          "fontSize": 96,
+          "lines": 2
         },
         {
           "field": "benefit",
@@ -71,8 +84,8 @@
         },
         {
           "field": "title",
-          "fontSize": 96,
-          "lines": 3
+          "fontSize": 100,
+          "lines": 2
         },
         {
           "field": "navigation",
@@ -150,7 +163,7 @@
           "lines": 2
         },
         {
-          "field": "keyword",
+          "field": "ctaWord",
           "fontSize": 78,
           "lines": 1
         },
@@ -179,8 +192,8 @@
         },
         {
           "field": "title",
-          "fontSize": 96,
-          "lines": 3
+          "fontSize": 100,
+          "lines": 2
         },
         {
           "field": "navigation",
@@ -306,5 +319,5 @@
       ]
     }
   ],
-  "jobId": "bi-paper-tearing-activities-1794477049630"
+  "jobId": "bi-paper-tearing-activities-1798084525083"
 }
