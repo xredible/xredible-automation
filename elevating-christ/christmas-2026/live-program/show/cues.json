@@ -1,0 +1,138 @@
+[
+[
+"P1",
+"pooja-i01-sad.png",
+"pooja-a01-sad.mp3",
+-16,
+1.0,
+"Sad dramatic"
+],
+[
+"P2",
+"pooja-i02-angel.png",
+"pooja-a02-angel-entry-v2.mp3",
+-16,
+0.2,
+"Heavenly - angel entry (30s)"
+],
+[
+"P3",
+"pooja-i03-heaven.png",
+"pooja-a03-angelic.mp3",
+-15,
+0.3,
+"Heavenly angelic (8s)"
+],
+[
+"P4",
+"pooja-i04-stone.png",
+"pooja-a04-stone-1.mp3",
+-13,
+0.0,
+"Stone breaking SFX"
+],
+[
+"P5",
+"pooja-i05-peace.png",
+"pooja-a05-peaceful.mp3",
+-16,
+0.3,
+"Peaceful hopeful (8s)"
+],
+[
+"P6",
+"pooja-i06-army.png",
+"pooja-a06-battle.mp3",
+-15,
+0.2,
+"Battle preparation (10s)"
+],
+[
+"P7",
+"pooja-i07-victory.png",
+"pooja-a07-victory.mp3",
+-14,
+0.0,
+"Trumpet + victory (15s)"
+],
+[
+"P8",
+"pooja-i08-horns.png",
+"pooja-a08-narsingha-1.mp3",
+-14,
+0.0,
+"Narsingha (9s)"
+],
+[
+"S1",
+"skit2-i01-fear.png",
+"skit2-a01-fear.mp3",
+-17,
+1.0,
+"Fear - dar"
+],
+[
+"S2",
+"skit2-i02-grief.png",
+"skit2-a02-grief.mp3",
+-17,
+0.5,
+"Grief - dukh"
+],
+[
+"S3",
+"skit2-i03-hatred.png",
+"skit2-a03-hatred.mp3",
+-15,
+0.2,
+"Hatred - nafrat"
+],
+[
+"S4",
+"skit2-i04-greed-pride.png",
+"skit2-a04-greed-pride.mp3",
+-16,
+0.3,
+"Greed + Pride - lalach, ghamand"
+],
+[
+"S5",
+"skit2-i05-bible.png",
+"skit2-a05-verses.mp3",
+-24,
+1.5,
+"Verses underscore (soft, under narrator)"
+],
+[
+"S6",
+"skit2-i06-transform.png",
+"skit2-a06-transform.mp3",
+-20,
+1.0,
+"Transformation (under narrator)"
+],
+[
+"S7",
+"skit2-i07-joy.png",
+"skit2-a07-victory.mp3",
+-14,
+0.3,
+"Victory finale"
+],
+[
+"P4b",
+"pooja-i04-stone.png",
+"pooja-a04-stone-2.mp3",
+-13,
+0.0,
+"Stone breaking SFX (take 2)"
+],
+[
+"P8b",
+"pooja-i08-horns.png",
+"pooja-a08-narsingha-2.mp3",
+-14,
+0.0,
+"Narsingha (take 2)"
+]
+]
