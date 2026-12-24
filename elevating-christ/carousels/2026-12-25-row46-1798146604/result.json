@@ -1,0 +1,16 @@
+{
+ "ok": false,
+ "error": "Closing line is too long for the end card (keep it to one or two short sentences).",
+ "slides": [
+  "slide-1.jpg",
+  "slide-2.jpg",
+  "slide-3.jpg",
+  "slide-4.jpg"
+ ],
+ "verses": [
+  {
+   "ref": "यूहन्ना 1:14",
+   "source": "john-1.htm"
+  }
+ ]
+}
