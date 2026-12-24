@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "error": null,
+ "slides": [
+  "slide-1.jpg",
+  "slide-2.jpg",
+  "slide-3.jpg",
+  "slide-4.jpg",
+  "slide-5.jpg"
+ ],
+ "verses": [
+  {
+   "ref": "मत्ती 1:21",
+   "source": "matthew-1.htm"
+  }
+ ]
+}
