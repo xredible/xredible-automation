@@ -43,6 +43,8 @@ ORDER (Page Down walks through this)
   STANDBY
   K1   Sisters' song - Charwahe Naache Jhoom Ke (karaoke track, 5:10, song title shows for the first 10 s)
   STANDBY
+  K2   Kids song (Genesis) - God Gave Me Jesus (1:54, title shows for the first 10 s)
+  STANDBY
 
 Pooja's skit: cue 1 = sad music; press NEXT when the angel enters (the sad music stops
 and the heavenly music starts). Each cue holds its picture after the music ends,
