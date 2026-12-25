@@ -40,6 +40,8 @@ local CUES = {
   {"S7", "S7.mp4", "Skit 2 - 7 Victory finale (60s)"},
   {"K1", "K1.mp4", "Sisters' song - Charwahe Naache Jhoom Ke (karaoke, 5:10)"},
   {"K2", "K2.mp4", "Kids song (Genesis) - God Gave Me Jesus (1:54)"},
+  {"K3", "K3.mp4", "Kids performance (Chhaya) (8:00)"},
+  {"K4", "K4.mp4", "Youth performance (Mamta didi) (8:38)"},
 }
 
 -- sound effects: play on top of whatever is showing, never change the picture
@@ -51,7 +53,8 @@ local SFX = {
 -- order that Page Down walks through (the "b" takes are only reached with "Jump to cue")
 local SEQ = {"STANDBY","P1","P2","P3","P4","P5","P6","P7","P8","STANDBY",
              "S1","S2","S3","S4","S5","S6","S7","STANDBY",
-             "K1","STANDBY","K2","STANDBY"}
+             "K1","STANDBY","K2","STANDBY",
+             "K3","STANDBY","K4","STANDBY"}
 
 local pos = 1
 local my_settings = nil

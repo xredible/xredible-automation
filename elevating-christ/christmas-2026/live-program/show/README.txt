@@ -45,6 +45,10 @@ ORDER (Page Down walks through this)
   STANDBY
   K2   Kids song (Genesis) - God Gave Me Jesus (1:54, title shows for the first 10 s)
   STANDBY
+  K3   Kids performance (Chhaya) - 8:00, title "बच्चों की प्रस्तुति"
+  STANDBY
+  K4   Youth performance (Mamta didi) - 8:38, title "युवाओं की प्रस्तुति"
+  STANDBY
 
 Pooja's skit: cue 1 = sad music; press NEXT when the angel enters (the sad music stops
 and the heavenly music starts). Each cue holds its picture after the music ends,
