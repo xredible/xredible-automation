@@ -13,7 +13,7 @@ d=ImageDraw.Draw(im); yy=100+wm.height+45
 d.text((W//2,yy),'क्रिसमस उत्सव 2026',font=F('800ExtraBold',112),anchor='mt',fill=GOLD); yy+=142
 d.text((W//2,yy),'Christmas Celebration',font=F('600SemiBold',54),anchor='mt',fill=CREAM); yy+=92
 d.line([(W//2-170,yy),(W//2+170,yy)],fill=GOLD,width=3); yy+=30
-for s in ['“आज दाऊद के नगर में तुम्हारे लिये एक उद्धारकर्ता जन्मा है,','और यही मसीह प्रभु है।”']:
+for s in ['“कि आज दाऊद के नगर में तुम्हारे लिये एक उद्धारकर्ता जन्मा है,','और यही मसीह प्रभु है।”']:
     d.text((W//2,yy),s,font=F('600SemiBold',44),anchor='mt',fill=CREAM); yy+=62
 d.text((W//2,yy+6),'लूका 2:11',font=F('600SemiBold',36),anchor='mt',fill=GOLD)
 im.convert('RGB').save('out/STANDBY.png')
