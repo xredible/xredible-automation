@@ -1,7 +1,7 @@
 # Part 3 — Jericho AI scene prompts
 
 Model: vidIQ MiniMax H3 (`minimax-h3`), 6 seconds per scene, 768p vertical generation, delivery upscaled to 1080×1920 H.264 at 24 fps, silent.
-Delivery status: scene4.mp4 is inspected and delivered. Scenes 1–3 have completed generation but await download/inspection; they are not in this folder yet.
+Delivery status: all 4 scenes delivered. **scene1–3 (1 Jan 2027) come from Google Flow, model Omni 1.2 Flash**, 9:16, 6 s, owner's account, same prompts as below, supplied by the owner as 1080p files; sound removed, 1080×1920, 24 fps, 6.000 s. They keep Google's small AI sparkle mark at the lower right. scene4 is the vidIQ MiniMax H3 clip. The vidIQ jobs listed below for scenes 1–3 were not used.
 
 Cost: 36 credits per scene, 144 credits total. Seed: not exposed by this vidIQ tool; no seed was supplied and none is invented.
 
